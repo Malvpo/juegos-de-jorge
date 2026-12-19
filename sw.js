@@ -1,4 +1,4 @@
-const V="jorge-v1",FILES=["./","index.html","manifest.webmanifest","fonts/quicksand.woff2","icon-192.png","icon-512.png","icon-maskable.png","apple-touch-icon.png","favicon.png"];
+const V="jorge-v2",FILES=["./","index.html","manifest.webmanifest","fonts/quicksand.woff2","icon-192.png","icon-512.png","icon-maskable.png","apple-touch-icon.png","favicon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))));self.clients.claim()});
 // Red primero (para recibir mejoras), y si no hay internet, la copia guardada
