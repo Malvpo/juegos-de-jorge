@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Juegos de Jorge</title>
 <meta name="claude:search" content="App de juegos educativos para un niño de 4 años con coches, monster trucks, dinosaurios, animales y una gatita mascota a la que cuidar. Tiene juegos de contar, letras, colores en inglés, memoria, sombras y patrones, y fichas tipo cuaderno para colorear animales y vehículos, trazar, repasar letras, números y palabras con el dedo, unir, laberintos y sopa de letras. Diseño pastel suave y redondeado con voz que lee las instrucciones">
 <link rel="manifest" href="manifest.webmanifest">
@@ -264,7 +264,9 @@ h2{font-size:clamp(24px,5vw,30px);font-weight:700;margin:24px 4px 12px;line-heig
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 
 /* Pantallas de juego: todo a la vista en una pantalla, sin desplazarse */
-html{overscroll-behavior:none}
+html{overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+img,svg{-webkit-user-drag:none;-webkit-touch-callout:none}body{-webkit-touch-callout:none}
+body.fit,body.fit main{touch-action:none}.thumbs{touch-action:pan-x}
 body.fit{height:100dvh;overflow:hidden;position:fixed;inset:0;width:100%}
 body.fit header{display:none}
 body.fit main{height:100dvh;max-width:760px;padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
@@ -609,7 +611,7 @@ function cicloHTML(){const S=st.cic,C=CICLOS[S.i],AR='<svg viewBox="0 0 24 24" c
 // Sonidos reales de animales (ESC-50, ver sounds/CREDITOS.txt)
 const GALLO=HEN_SVG.replace('fill="#e8a565"','fill="#f4f0e8"').replace(/fill="#c9824a"/g,'fill="#2f6f4f"').replace('M58 13q2-9 8-6 3-6 8-1 6-1 4 7z','M54 16q0-12 8-8 3-9 9-3 7-4 7 5 6 1 2 8z');
 const ZSND=[["vaca","la vaca",IMG("animal-vaca.webp"),2],["cerdo","el cerdito",IMG("animal-cerdo.webp"),2],["perro","el perro",IMG("animal-perro.webp"),2],["gato","Chispitas",IMG("chispitas-normal.png"),6,"miau"],
- ["rana","la rana",IMG("animal-rana.webp"),2],["oveja","la oveja",'<svg viewBox="-34 -30 68 56"><g transform="scale(1.1)" fill="#9a8ea6">'+[[-12,6],[0,9],[12,6],[-16,-2],[16,-2],[-8,-8],[6,-9],[-12,4],[0,7],[12,4],[-16,-4],[16,-4],[-8,-10],[6,-11]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="10.1"/>').join("")+'<ellipse cx="-17" cy="-3" rx="9.2" ry="10.2"/><ellipse cx="-22" cy="-6" rx="5" ry="7" transform="rotate(-30 -22 -6)"/><circle cx="-20" cy="-12" r="5.1"/><circle cx="-14" cy="-13" r="5.1"/></g>'+oveja(0,0,1.1)+'</svg>',2],["gallina","la gallina",CYC.gallina,2],["gallo","el gallo",GALLO,2]];
+ ["rana","la rana",IMG("animal-rana.webp"),2],["gallina","la gallina",CYC.gallina,2]];
 const zsnd=a=>"sounds/"+(a[4]||a[0])+(1+(Math.random()*a[3]|0))+".mp3";
 const ZBY=Object.fromEntries(ZSND.map(a=>[a[0],a]));
 const GAMES={
@@ -1280,12 +1282,20 @@ const qbox=t=>'<button class="qp" id="hear" aria-label="Escuchar"><span class="s
 const pill=t=>'<button class="pill" id="hear">'+ICN.spk+(t||"Escuchar")+'</button>';
 const tileHTML=([k,g])=>'<button class="tile" style="--t:'+g.c+'" data-g="'+k+'"><div>'+(g.n?'<em>Ficha '+g.n+'</em>':'')+'<b>'+g.name+'</b><span>'+g.desc+'</span></div><div class="art">'+g.icon+'</div></button>';
 function heroHTML(){petDecay();return'<button class="hero" data-g="pet"><div><b>Chispitas</b><span class="msg">'+(need()?NEEDMSG[need()]:"¡Hola, "+NAME+"! Ven a cuidarme")+'</span><div class="needs mini">'+NEEDS.map(([k,l,c])=>'<div class="need">'+IC[k]+'<i><b style="width:'+pet[k]+'%;background:'+c+'"></b></i></div>').join("")+'</div><span class="cont">Cuidar</span></div><div class="hk">'+'<img src="img/chispitas-'+(pet.energy<25?"dormido":pet.clean<35?"sucio":pet.food<35?"hambre":pet.fun<35?"triste":"normal")+'.png" alt="Chispitas" draggable="false">'+'</div></button>'}
+// Inicio: cada vez que se abre la app salen 4 juegos distintos a los de la vez anterior,
+// recorriendo todos antes de volver a repetir
+let HOY=null;
+function hoyPick(){if(HOY)return HOY;const keys=[...Object.keys(FICHAS),...Object.keys(GAMES)];let d=[],last=[];
+ try{d=JSON.parse(localStorage.getItem("peques-deck")||"[]");last=JSON.parse(localStorage.getItem("peques-last")||"[]")}catch(e){}
+ d=[...new Set(d.filter(k=>keys.includes(k)&&!last.includes(k)))];
+ if(d.length<4){const f=shuffle(keys.filter(k=>!d.includes(k)));d=[...d,...f.filter(k=>!last.includes(k)),...f.filter(k=>last.includes(k))]}
+ HOY=d.slice(0,4);try{localStorage.setItem("peques-deck",JSON.stringify(d.slice(4)));localStorage.setItem("peques-last",JSON.stringify(HOY))}catch(e){}return HOY}
 function menuHTML(){
  const tab=st.tab||"inicio",all=[...Object.entries(FICHAS),...Object.entries(GAMES)];
  let body;
  if(tab==="juegos")body='<h2>Juegos</h2><div class="list">'+Object.entries(GAMES).map(tileHTML).join("")+'</div>';
  else if(tab==="fichas")body='<h2>Fichas</h2><div class="list">'+Object.entries(FICHAS).map(tileHTML).join("")+'</div>';
- else{const d=new Date().getDate(),today=[0,1,2,3].map(i=>all[(d*3+i*5)%all.length]);body=heroHTML()+'<h2>Para hoy</h2><div class="list">'+today.map(tileHTML).join("")+'</div><p class="note">Sube el volumen: una voz lee cada pregunta.</p>'}
+ else{const today=hoyPick().map(k=>[k,ALL[k]]);body=heroHTML()+'<h2>Para hoy</h2><div class="list">'+today.map(tileHTML).join("")+'</div><p class="note">Sube el volumen: una voz lee cada pregunta.</p>'}
  return body+'<nav class="nav">'+[["inicio","Inicio",ICN.home],["juegos","Juegos",ICN.pad],["fichas","Fichas",ICN.pen]].map(([k,l,i])=>'<button data-tab="'+k+'" class="'+(tab===k?"on":"")+'" aria-label="'+l+'">'+i+'<span>'+l+'</span></button>').join("")+'</nav>';
 }
 function render(){
@@ -1393,6 +1403,11 @@ app.addEventListener("click",e=>{
  }
 });
 $("#av").innerHTML='<img src="img/chispitas-cara.png" alt="" draggable="false">';
+["gesturestart","gesturechange","gestureend"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)return e.preventDefault();if(!document.body.classList.contains("fit"))return;
+ for(let n=e.target;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2&&/(auto|scroll)/.test(getComputedStyle(n).overflowX))return}
+ e.preventDefault()},{passive:false});
 const h=window.claude?.hot;h?.snapshot(()=>st);
 const boot=d=>{if(d&&d.view&&(d.view==="menu"||ALL[d.game])&&!(d.view==="ficha"&&d.game==="colorea"&&!(d.col&&d.col.F)))st={...st,...d};if(st.view==="pet")pm={mode:"",eyes:"open",mouth:"closed",msg:"",step:0,n:0,sleep:false};render()};
 h?.ready?h.ready(boot):boot(h?.data);
