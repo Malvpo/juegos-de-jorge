@@ -185,7 +185,7 @@ h2{font-size:clamp(24px,5vw,30px);font-weight:700;margin:24px 4px 12px;line-heig
 </head>
 <body>
 <header><div class="who"><div class="av" id="av"></div><div><b>Hola, Jorge</b><span>4 años · Aprendo y me divierto</span></div></div><div class="stars" style="margin-left:auto" aria-label="Estrellas ganadas"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#f0b63f" stroke="#5a4b5e" stroke-width="1.5" stroke-linejoin="round" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><span id="score">0</span></div><button id="vozbtn" class="gear" aria-label="Elegir voz"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></header>
-<dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Voz de la app</b><button aria-label="Cerrar">✕</button></form><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 20 dic) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
+<dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Voz de la app</b><button aria-label="Cerrar">✕</button></form><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 20 dic · Elvira) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
 <main id="app"></main>
 <script>
 {
@@ -358,7 +358,7 @@ function stopVoice(){audTok++;if(curCl)curCl();try{VA.pause()}catch(e){}try{spee
 function playClip(h,tok){return new Promise((ok,ko)=>{if(tok!==audTok)return ok();let t=setTimeout(()=>{cl();ko("lento")},4000);
  const cl=()=>{clearTimeout(t);if(curCl===cl){curCl=null;VA.onended=VA.onerror=VA.onplaying=null}};curCl=cl;
  VA.onplaying=()=>{clearTimeout(t);t=setTimeout(()=>{cl();ok()},(VA.duration||6)*1000+1500)};VA.onended=()=>{cl();ok()};VA.onerror=()=>{cl();ko("error")};
- VA.src="audio/"+h+".mp3";const p=VA.play();if(p)p.catch(e=>{cl();ko(e)})})}
+ VA.src="audio2/"+h+".mp3";const p=VA.play();if(p)p.catch(e=>{cl();ko(e)})})}
 async function playNat(hs,parts,tok){for(let k=0;k<hs.length;k++){if(tok!==audTok)return;try{await playClip(hs[k],tok)}catch(e){if(tok===audTok)speakDev(parts.slice(k));return}}}
 function speakDev(parts){try{const s=speechSynthesis;s.cancel();parts.forEach(([t,l])=>{const u=new SpeechSynthesisUtterance(t);u.lang=l==="en"?"en-US":"es-ES";u.rate=VOZ.rate*(l==="en"?.92:1);u.pitch=1.05;const v=pickVoice(l);if(v){u.voice=v;u.lang=v.lang}s.speak(u)})}catch(e){}}
 function say(parts){parts=Array.isArray(parts)?parts:[[parts,"es"]];stopVoice();const tok=audTok;
