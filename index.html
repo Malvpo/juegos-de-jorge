@@ -77,10 +77,8 @@ body.fit .party img{height:100%;width:auto;max-height:100%;max-width:100%}
 .pzrec em{font-style:normal;font-weight:800;font-size:24px}.pzrec img{width:34px;height:34px;object-fit:contain}
 .pzw{width:min(100%,440px);aspect-ratio:1;container-type:size;display:grid;place-items:center}.pzin{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh)}.pzb{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(90,60,30,.25))}
 .pzt{position:absolute;width:17%;height:17%;object-fit:contain;cursor:pointer;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));animation:pop .3s}
-.ocw{width:100%;container-type:size;display:grid;place-items:center}.ocb{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh);display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:1.4%}
-.occ{position:relative;border-radius:22%;display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),0 3px 8px rgba(90,70,130,.12);overflow:hidden}.occ i{position:absolute;left:9%;top:5%;font-style:normal;font-weight:800;font-size:min(4.2cqw,4.2cqh);color:#4a4366;opacity:.75}
-.occ img,.occ svg{width:66%;height:66%;object-fit:contain;margin-top:16%}.occ b{font-size:min(3.4cqw,3.4cqh);color:#fff;letter-spacing:.5px}.occ.ms{background:#ffc85c!important}.occ.ms svg{width:56%;height:56%}.occ.ss{background:#7cc4f2!important}
-.oct{position:absolute;width:13.5%;height:13.5%;transition:left .32s ease,top .32s ease;filter:drop-shadow(0 4px 4px rgba(60,40,90,.35));pointer-events:none;z-index:2}.oct img{width:100%;height:100%;object-fit:contain}.oct.on{animation:ochop .6s infinite alternate}
+.ocw{width:100%;container-type:size;display:grid;place-items:center}.ocb{position:relative;width:min(100cqw,80cqh);height:min(125cqw,100cqh);border-radius:26px;overflow:hidden;box-shadow:0 6px 18px rgba(60,90,40,.25)}.ocb>svg{position:absolute;inset:0;width:100%;height:100%}
+.oct{position:absolute;width:13%;height:10.4%;transition:left .32s ease,top .32s ease;filter:drop-shadow(0 5px 4px rgba(40,60,20,.45));pointer-events:none;z-index:2}.oct img{width:100%;height:100%;object-fit:contain}.oct.on{animation:ochop .6s infinite alternate}
 @keyframes ochop{to{transform:translateY(-10%)}}
 .ocbar{display:flex;align-items:center;gap:14px}.ocp{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 12px 4px 4px;font-weight:800;color:#4a4366;border:3px solid transparent;opacity:.55}.ocp.on{border-color:#4fb0ee;opacity:1}.ocp img{width:38px;height:38px;object-fit:contain}
 .ocd{width:78px;height:78px;border-radius:22px;background:#fff;box-shadow:0 6px 0 #d7d0e6,0 8px 16px rgba(90,70,130,.2);padding:8px;touch-action:manipulation}.ocd svg{width:100%;height:100%}.ocd:disabled{opacity:.5}.ocd.roll svg{animation:ocspin .55s ease}
@@ -905,21 +903,57 @@ addEventListener("pointerup",e=>{const d=pzd;if(!d)return;pzd=null;d.g.remove();
 addEventListener("pointercancel",()=>{if(pzd){pzd.g.remove();pzd=null}});
 
 // Juego de la oca (versión corta para peques): Chispitas (Jorge) contra Perrito
-const OCAS=[4,9,13,18,22],PUENTE=[6,12],OCN=24,OCC=["#ffd9e3","#d6ecff","#e2f5d4","#fff0c2","#eadcff"];
+const OCAS=[4,8,13,18,22],PUENTE=[9,15],OCN=24,OCC2=["#ff8fb3","#5fb7ea","#6cc04a","#ffb03b","#a77be0"];
 const OCJ=[{n:"Jorge",img:"chispitas-normal.png"},{n:"Perrito",img:"animal-perro.webp"}];
-const ocRC=i=>{const r=Math.floor(i/5);return[r%2?4-i%5:i%5,4-r]};
+const OCT=(()=>{const P=[],add=(x,y)=>P.push([x,y]);
+ const line=(x0,y0,x1,y1)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0)/3);for(let k=0;k<n;k++)add(x0+(x1-x0)*k/n,y0+(y1-y0)*k/n)};
+ const arc=(cx,cy,r,a0,a1)=>{const n=Math.ceil(Math.abs(a1-a0)*r/3);for(let k=0;k<n;k++){const a=a0+(a1-a0)*k/n;add(cx+r*Math.cos(a),cy+r*Math.sin(a))}};
+ const H=Math.PI/2;line(60,1100,770,1100);arc(770,945,155,H,-H);line(770,790,230,790);arc(230,635,155,H,3*H);line(230,480,770,480);arc(770,325,155,H,-H);line(770,170,60,170);add(60,170);
+ const S=[0];for(let k=1;k<P.length;k++)S.push(S[k-1]+Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]));
+ const L=S[S.length-1],N=OCN+1,at=s=>{let k=S.findIndex(v=>v>=s);if(k<1)k=1;const t=(s-S[k-1])/((S[k]-S[k-1])||1),a=P[k-1],b=P[k];const dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy)||1;return[a[0]+dx*t,a[1]+dy*t,-dy/m,dx/m]};
+ return[...Array(N)].map((_,i)=>{const s0=i*L/N+4,s1=(i+1)*L/N-4,W=64,l=[],r=[];for(let k=0;k<=12;k++){const[x,y,nx,ny]=at(s0+(s1-s0)*k/12);l.push([x+nx*W,y+ny*W]);r.unshift([x-nx*W,y-ny*W])}
+  const c=at((s0+s1)/2);return{c:[c[0],c[1]],poly:l.concat(r).map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}})})();
+const ocXY=i=>OCT[i].c;
+let OCBG0=null;const OCBG=()=>OCBG0||(OCBG0=(()=>{let R=7;const rnd=()=>(R=(R*16807)%2147483647)/2147483647;
+ let g='<rect width="1000" height="1250" fill="#8fcb68"/>';
+ for(let t=0;t<14;t++)g+='<ellipse cx="'+rnd()*1000+'" cy="'+rnd()*1250+'" rx="'+(60+rnd()*90)+'" ry="'+(30+rnd()*40)+'" fill="#9ad474" opacity=".7"/>';
+ for(let t=0;t<150;t++){const x=rnd()*1000,y=rnd()*1250;g+='<path d="M'+x+' '+y+'l-6-14M'+x+' '+y+'l0-16M'+x+' '+y+'l6-14" stroke="#74b552" stroke-width="4" fill="none" stroke-linecap="round"/>'}
+ // estanque entre los tramos 2 y 3
+ g+='<ellipse cx="500" cy="640" rx="290" ry="80" fill="#6fae4e"/><ellipse cx="500" cy="634" rx="276" ry="68" fill="#5ec0ee"/><ellipse cx="470" cy="622" rx="220" ry="40" fill="#86d3f5"/><path d="M310 630q22-8 44 0M610 650q22-8 44 0M690 618q16-6 32 0" stroke="#e9f8ff" stroke-width="5" fill="none" stroke-linecap="round"/>';
+ [[300,650,24],[690,660,22],[620,610,16],[360,600,14]].forEach(([x,y,r])=>{g+='<path d="M'+x+' '+y+'m'+r+' 0a'+r+' '+(r*.6)+' 0 1 1-'+(r*.35)+'-'+(r*.5)+'l-'+(r*.65)+' '+(r*.5)+'z" fill="#4fae45" stroke="#2f8a31" stroke-width="3"/>'});
+ g+='<circle cx="300" cy="643" r="8" fill="#ff8fb3"/><circle cx="300" cy="643" r="3.5" fill="#ffd75e"/>';
+ const tree=(x,y,s)=>'<ellipse cx="'+x+'" cy="'+(y+4*s)+'" rx="'+26*s+'" ry="'+8*s+'" fill="#000" opacity=".15"/><rect x="'+(x-5*s)+'" y="'+(y-14*s)+'" width="'+10*s+'" height="'+18*s+'" fill="#8a5a2b"/><path d="M'+x+' '+(y-92*s)+'L'+(x+30*s)+' '+(y-12*s)+'H'+(x-30*s)+'Z" fill="#2f7d4a"/><path d="M'+x+' '+(y-92*s)+'L'+(x+30*s)+' '+(y-12*s)+'H'+x+'Z" fill="#256a3d"/>';
+ const bush=(x,y,s)=>'<ellipse cx="'+x+'" cy="'+(y+14*s)+'" rx="'+40*s+'" ry="'+9*s+'" fill="#000" opacity=".12"/><path d="M'+(x-38*s)+' '+(y+14*s)+'a20 20 0 0 1 20-28a22 22 0 0 1 38-6a20 20 0 0 1 18 34z" transform="" fill="#3f9a4a"/><circle cx="'+(x-8*s)+'" cy="'+(y-6*s)+'" r="'+7*s+'" fill="#58b85f"/>';
+ const flower=(x,y,c)=>'<g transform="translate('+x+' '+y+')">'+[0,72,144,216,288].map(a=>'<circle cx="'+(6*Math.cos(a*Math.PI/180)).toFixed(1)+'" cy="'+(6*Math.sin(a*Math.PI/180)).toFixed(1)+'" r="5" fill="'+c+'"/>').join("")+'<circle r="3.5" fill="#ffb020"/></g>';
+ g+=tree(560,1000,1)+tree(330,1010,.8)+tree(150,1240,.9)+tree(770,410,.9)+tree(150,400,.95)+tree(560,400,.75)+tree(880,90,.7)+tree(960,560,.6)+tree(40,960,.7);
+ g+=bush(770,945,.9)+bush(230,635,.8)+bush(770,325,.8)+bush(440,990,.8)+bush(120,1000,.8)+bush(380,380,.9)+bush(930,1220,.8)+bush(300,70,.8)+bush(680,1230,.7);
+ for(let t=0;t<52;t++)g+=flower(rnd()*1000,rnd()*1250,["#fff","#ff9cc0","#ffd75e","#c9a8ff"][t%4]);
+ // banda del camino con borde blanco y baldosas
+ const P=OCT.map(o=>o.c);
+ OCT.forEach(o=>{g+='<polygon points="'+o.poly+'" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>'});
+ const b9=P[PUENTE[0]],b15=P[PUENTE[1]];
+ g+='<rect x="'+((b9[0]+b15[0])/2-46)+'" y="'+(b15[1]+40)+'" width="92" height="'+(b9[1]-b15[1]-80)+'" rx="8" fill="#9a5f2c"/>';
+ for(let y=b15[1]+46;y<b9[1]-46;y+=18)g+='<rect x="'+((b9[0]+b15[0])/2-42)+'" y="'+y+'" width="84" height="13" rx="3" fill="#d39250"/>';
+ g+='<path d="M'+((b9[0]+b15[0])/2-50)+' '+(b15[1]+40)+'V'+(b9[1]-40)+'M'+((b9[0]+b15[0])/2+50)+' '+(b15[1]+40)+'V'+(b9[1]-40)+'" stroke="#7a4520" stroke-width="8" stroke-linecap="round"/>';
+ OCT.forEach((o,i)=>{const[x,y]=o.c,sp=OCAS.includes(i)?"oca":PUENTE.includes(i)?"pu":i===0?"ini":i===OCN?"fin":"";
+  const fill={oca:"#ff7a59",pu:"#58b4ee",ini:"#7cc4f2",fin:"#ffb52e"}[sp]||(i%2?"#ffd84d":"#ffe47e");
+  g+='<polygon points="'+o.poly+'" fill="'+fill+'" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>';
+  if(sp==="ini")g+='<text x="'+x+'" y="'+(y+11)+'" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">SALIDA</text>';
+  else if(sp==="fin")g+='<path transform="translate('+(x-40)+' '+(y-50)+') scale(3.3)" fill="#fff" stroke="#e08a00" stroke-width="1" stroke-linejoin="round" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/><text x="'+x+'" y="'+(y+52)+'" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">META</text>';
+  else if(sp==="oca")g+='<image href="img/animal-pato.webp" x="'+(x-44)+'" y="'+(y-42)+'" width="88" height="88"/><text x="'+(x-44)+'" y="'+(y-30)+'" text-anchor="middle" font-size="28" font-weight="800" fill="#fff" stroke="#c94f2c" stroke-width="5" paint-order="stroke">'+i+'</text>';
+  else if(sp==="pu")g+='<g transform="translate('+(x-38)+' '+(y-30)+') scale(.76)">'+OC_PUENTE.replace(/<\/?svg[^>]*>/g,"").replace(/#4fb0ee/g,"#fff")+'</g><text x="'+(x-44)+'" y="'+(y-30)+'" text-anchor="middle" font-size="28" font-weight="800" fill="#fff" stroke="#2f86d6" stroke-width="5" paint-order="stroke">'+i+'</text>';
+  else g+='<text x="'+x+'" y="'+(y+17)+'" text-anchor="middle" font-size="50" font-weight="800" fill="#c9861a">'+i+'</text>'});
+ return'<svg viewBox="0 0 1000 1250">'+g+'</svg>'})());
 function newOca(){st.oca={p:[0,0],turn:0,die:0,lock:false}}
 const ocDie=v=>{const P={1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[26,26],[74,26],[50,50],[26,74],[74,74]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]}[v]||[];
  return'<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="20" fill="#fff" stroke="#e64f9b" stroke-width="5"/>'+(v?P.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="9" fill="#4a4366"/>').join(""):'<text x="50" y="66" text-anchor="middle" font-size="46" font-weight="800" fill="#e64f9b">?</text>')+'</svg>'};
 const OC_PUENTE='<svg viewBox="0 0 100 100"><path d="M6 70Q50 18 94 70" fill="none" stroke="#b06a2c" stroke-width="10" stroke-linecap="round"/><path d="M6 70H94" stroke="#8a5222" stroke-width="7" stroke-linecap="round"/><path d="M26 52V70M50 44V70M74 52V70" stroke="#b06a2c" stroke-width="6"/><path d="M4 86q12-8 24 0t24 0 24 0 24 0" fill="none" stroke="#4fb0ee" stroke-width="6" stroke-linecap="round"/></svg>';
 const OC_META='<svg viewBox="0 0 24 24"><path fill="#fff" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>';
-const ocPos=(who,i)=>{const[c,r]=ocRC(i);return"left:"+(c*20.3+(who?6.3:.2))+"%;top:"+(r*20.3+(who?6.3:.2))+"%"};
-function ocaHTML(){const O=st.oca;let cells="";
- for(let i=0;i<=OCN;i++){const[c,r]=ocRC(i);const inn=i===0?'<b>SALIDA</b>':i===OCN?OC_META+'<b style="position:absolute;bottom:6%">META</b>':OCAS.includes(i)?'<img src="img/animal-pato.webp" alt="oca">':PUENTE.includes(i)?OC_PUENTE:"";
-  cells+='<div class="occ'+(i===0?" ss":i===OCN?" ms":"")+'" style="grid-column:'+(c+1)+';grid-row:'+(r+1)+';background:'+OCC[i%5]+'">'+(i&&i<OCN?'<i>'+i+'</i>':"")+inn+'</div>'}
+const ocPos=(who,i)=>{const[x,y]=ocXY(i);return"left:"+(x/10-6.5+(who?2.8:-2.8))+"%;top:"+(y/12.5-7.6+(who?1.3:-1.3))+"%"};
+function ocaHTML(){const O=st.oca;
  const tk=OCJ.map((j,w)=>'<div class="oct'+(O.turn===w?" on":"")+'" id="ot'+w+'" style="'+ocPos(w,O.p[w])+'"><img src="img/'+j.img+'" alt=""></div>').join("");
  return'<div class="ocbar">'+OCJ.map((j,w)=>'<span class="ocp'+(O.turn===w?" on":"")+'" id="op'+w+'"><img src="img/'+j.img+'" alt="">'+j.n+'</span>').join("")+'</div>'
-  +'<div class="ocw"><div class="ocb">'+cells+tk+'</div></div>'
+  +'<div class="ocw"><div class="ocb">'+OCBG()+tk+'</div></div>'
   +'<button class="ocd" id="ocad" aria-label="Tirar el dado"'+(O.turn||O.lock?" disabled":"")+'>'+ocDie(O.die)+'</button>'}
 const ocW=ms=>new Promise(r=>setTimeout(r,ms));
 async function ocSay(x,min){const t=Date.now();try{await Promise.resolve(say(x))}catch(e){}const d=(min||0)-(Date.now()-t);if(d>0)await ocW(d)}
