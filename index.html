@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Juegos de Jorge</title>
-<meta name="claude:search" content="App de juegos educativos para un niño de 4 años con coches, monster trucks, dinosaurios, animales y una gatita mascota a la que cuidar. Tiene juegos de contar, letras, colores en inglés, memoria, sombras y patrones, y fichas tipo cuaderno para colorear, pintar animales, trazar, repasar letras, números y palabras con el dedo, unir, laberintos y sopa de letras. Diseño pastel suave y redondeado con voz que lee las instrucciones">
+<meta name="claude:search" content="App de juegos educativos para un niño de 4 años con coches, monster trucks, dinosaurios, animales y una gatita mascota a la que cuidar. Tiene juegos de contar, letras, colores en inglés, memoria, sombras y patrones, y fichas tipo cuaderno para colorear animales y vehículos, trazar, repasar letras, números y palabras con el dedo, unir, laberintos y sopa de letras. Diseño pastel suave y redondeado con voz que lee las instrucciones">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -529,9 +529,10 @@ const ABCD={
  zapato:()=>V1('<path d="M8 72q0-24 10-34 10-6 20 0 10 10 24 12 24 2 42 12 10 6 8 16z" fill="#4fb0ee" '+OS+'/><path d="M6 72h106q2 14-8 16H14q-10 0-8-16z" fill="#fff" '+OS+'/><path d="M8 80h104" stroke="#d6e4ee" stroke-width="3"/>'
   +'<path d="M30 40q6 10 4 22M44 46l-6 6M50 50l-6 6M56 52l-6 6" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M78 56q14 2 26 12" stroke="#fff" stroke-width="5" opacity=".5" fill="none" stroke-linecap="round"/><circle cx="20" cy="56" r="5" fill="#ffd23f" '+OS+'/>')
 };
-const ABC=[["A","abeja",ABCD.abeja],["B","ballena",ABCD.ballena],["C","casa",ABCD.casa],["D","dinosaurio",()=>draw("dino","#29a845")],["E","elefante",()=>draw("elefante")],["F","fresa",ABCD.fresa],["G","gato",()=>draw("gato")],
- ["H","helado",ABCD.helado],["I","iglú",ABCD.iglu],["J","jirafa",ABCD.jirafa],["K","koala",ABCD.koala],["L","león",()=>draw("leon")],["M","manzana",ABCD.manzana],["N","nube",ABCD.nube],["Ñ","ñu",ABCD.nu],["O","oso",ABCD.oso],
- ["P","pato",()=>draw("pato")],["Q","queso",ABCD.queso],["R","rana",()=>draw("rana")],["S","sol",ABCD.sol],["T","tortuga",ABCD.tortuga],["U","uvas",ABCD.uvas],["V","vaca",()=>draw("vaca")],["W","wafle",ABCD.wafle],["X","xilófono",ABCD.xilofono],["Y","yoyó",ABCD.yoyo],["Z","zapato",ABCD.zapato]];
+const ABI=k=>()=>'<svg viewBox="0 0 120 100"><image href="img/abc-'+k+'.png" x="4" y="2" width="112" height="96"/></svg>';
+const ABC=[["A","abeja",ABI("abeja")],["B","ballena",ABI("ballena")],["C","casa",ABI("casa")],["D","dinosaurio",()=>draw("dino","#29a845")],["E","elefante",()=>draw("elefante")],["F","fresa",ABI("fresa")],["G","gato",()=>draw("gato")],
+ ["H","helado",ABI("helado")],["I","iglú",ABI("iglu")],["J","jirafa",ABI("jirafa")],["K","koala",ABI("koala")],["L","león",()=>draw("leon")],["M","manzana",ABI("manzana")],["N","nube",ABI("nube")],["Ñ","ñu",ABI("nu")],["O","oso",ABI("oso")],
+ ["P","pato",()=>draw("pato")],["Q","queso",ABI("queso")],["R","rana",()=>draw("rana")],["S","sol",ABI("sol")],["T","tortuga",ABI("tortuga")],["U","uvas",ABI("uvas")],["V","vaca",()=>draw("vaca")],["W","wafle",ABI("wafle")],["X","xilófono",ABI("xilofono")],["Y","yoyó",ABI("yoyo")],["Z","zapato",ABI("zapato")]];
 const abcSay=i=>{const [L,w]=ABC[i],n=LNAME[L];return n[0].toUpperCase()+n.slice(1)+" de "+w+"."};
 const GAMES={
  contar:{c:"#ffe3a1",name:"Contar hasta 10",desc:"Toca y cuenta",icon:'<svg viewBox="0 0 200 120">'+g_(draw("truck","#e8262b"),0,15,.85)+g_(draw("dino","#29a845"),95,15,.85)+'</svg>'},
@@ -545,7 +546,7 @@ const GAMES={
  formas:{c:"#c9d3ff",name:"Formas",desc:"¿Qué forma es?",icon:'<svg viewBox="0 0 200 120">'+g_(bigShape("triangulo",0),4,12,.9)+g_(bigShape("circulo",1),100,20,.8)+'</svg>'},
  huevos:{c:"#cfeec0",name:"¿Cuántos huevos?",desc:"Cuenta en el gallinero",icon:'<svg viewBox="0 0 200 120"><g transform="translate(140 62) scale(2.2)">'+pollito(0,0)+'</g>'+huevo(40,70)+huevo(78,74)+'</svg>'},
  masmenos:{c:"#ffe0ba",name:"¿Dónde hay más?",desc:"Compara los grupos",icon:'<svg viewBox="0 0 200 120">'+g_(draw("rana"),0,2,.5)+g_(draw("rana"),60,2,.5)+g_(draw("rana"),120,2,.5)+'<path d="M20 62h160" stroke="#c9a37a" stroke-width="3" stroke-dasharray="8 7"/>'+g_(draw("cerdo"),40,66,.5)+g_(draw("cerdo"),100,66,.5)+'</svg>'},
- empieza:{c:"#d3e6fb",name:"¿Con qué letra empieza?",desc:"Mira el dibujo y elige la letra",icon:'<svg viewBox="0 0 200 120">'+g_(ABCD.manzana(),0,10,1)+'<text x="160" y="92" text-anchor="middle" font-size="80" font-weight="700" fill="#e8504a" font-family="Quicksand,sans-serif">M</text></svg>'},
+ empieza:{c:"#d3e6fb",name:"¿Con qué letra empieza?",desc:"Mira el dibujo y elige la letra",icon:'<svg viewBox="0 0 200 120">'+g_(ABI("manzana")(),0,10,1)+'<text x="160" y="92" text-anchor="middle" font-size="80" font-weight="700" fill="#e8504a" font-family="Quicksand,sans-serif">M</text></svg>'},
  tamanos:{c:"#fcd6df",name:"Grande y pequeño",desc:"¿Cuál es más grande?",icon:'<svg viewBox="0 0 200 120">'+g_(draw("dino","#ff7a1a"),0,8,1)+g_(draw("dino","#ff7a1a"),128,62,.45)+'</svg>'}
 };
 const ROUNDS=5,$=s=>document.querySelector(s),app=$("#app");
@@ -741,7 +742,7 @@ const APAGES=[
   z:[["ala1",'<path d="M148 150Q96 44 36 80Q22 150 148 160z"'],["ala2",'<path d="M152 150Q204 44 264 80Q278 150 152 160z"'],["ala3",'<path d="M148 164Q108 262 56 226Q50 178 148 164z"'],["ala4",'<path d="M152 164Q192 262 244 226Q250 178 152 164z"'],["punto1",'<circle cx="86" cy="108" r="16"'],["punto2",'<circle cx="214" cy="108" r="16"'],["punto3",'<circle cx="96" cy="206" r="11"'],["punto4",'<circle cx="204" cy="206" r="11"'],["cuerpo",E(150,168,10,64)],["cabeza",'<circle cx="150" cy="96" r="15"']],
   fix:'<path d="M145 83Q136 56 118 50M155 83Q164 56 182 50" '+FL()+'/><circle cx="145" cy="94" r="3" fill="#222"/><circle cx="155" cy="94" r="3" fill="#222"/>'},
 ];
-APAGES.push(PAGES[4],PAGES[5]);
+PAGES.push(...APAGES);
 function pageSVG(P,f,inter){
  const reg=([id,s],pre)=>s+(inter?' data-r="'+pre+id+'"':'')+' fill="'+(f[pre+id]||"#fff")+'" stroke="'+INK+'" stroke-width="1.9" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>';
  return'<svg class="colsvg" viewBox="0 0 300 300">'+reg(["cielo",'<rect width="300" height="300" rx="18"'],"")+P.bg.map(z=>reg(z,"")).join("")+'<g'+(P.t?' transform="'+P.t+'"':'')+'>'+(P.kit?kit({fills:f,inter}):P.z.map(z=>reg(z,"z")).join("")+P.fix)+'</g></svg>';
@@ -779,7 +780,7 @@ const TG={
 };
 const tgIcon=t=>'<svg viewBox="0 0 200 120"><path d="'+word(t,(200-(t.length*80-20)*.9)/2,12,.9)+'" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9"/></svg>';
 const FICHAS={
- colorea:{n:1,c:"#ffd7c8",name:"Colorea",desc:"Colorea el dibujo",rounds:PAGES.length,icon:'<svg viewBox="0 0 200 120"><g transform="translate(58 0) scale(.42)">'+kit({fills:{}})+'</g>'+PAL.slice(0,6).map((c,i)=>'<circle cx="'+(40+i*24)+'" cy="112" r="7" fill="'+c+'"/>').join("")+'</svg>'},
+ colorea:{n:1,c:"#ffd7c8",name:"Colorea",desc:"Elige un dibujo y coloréalo",rounds:PAGES.length,icon:'<svg viewBox="0 0 200 120"><g transform="translate(58 0) scale(.42)">'+kit({fills:{}})+'</g>'+PAL.slice(0,6).map((c,i)=>'<circle cx="'+(40+i*24)+'" cy="112" r="7" fill="'+c+'"/>').join("")+'</svg>'},
  traza:{n:2,c:"#d3e6fb",name:"Traza",desc:"Traza las líneas",rounds:7,icon:'<svg viewBox="0 0 200 120" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"><path d="M28 20l6 12 13 1-10 8 3 13-12-7-12 7 3-13-10-8 13-1z"/><path d="M60 40l18-16 18 16 18-16 18 16 18-16 18 16" stroke-dasharray="1 8" stroke-width="4"/><path d="M20 90q14-24 28 0t28 0 28 0 28 0 28 0 28 0" stroke-dasharray="1 8" stroke-width="4"/></svg>'},
  une:{n:3,c:"#cdebd6",name:"Une",desc:"Une cada imagen con su pareja",rounds:3,icon:'<svg viewBox="0 0 200 120">'+g_(draw("perro"),14,4,.42)+g_(draw("perro"),136,4,.42)+g_(draw("racer","#e8262b"),14,62,.42)+g_(draw("racer","#e8262b"),136,62,.42)+'<path d="M72 26L128 84M72 84L128 26" stroke="'+INK+'" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/><g fill="'+INK+'"><circle cx="72" cy="26" r="5"/><circle cx="128" cy="26" r="5"/><circle cx="72" cy="84" r="5"/><circle cx="128" cy="84" r="5"/></g></svg>'},
  laberinto:{n:4,c:"#e3dcfb",name:"Laberinto",desc:"Lleva el camión a la estrella",rounds:3,icon:'<svg viewBox="0 0 200 120"><g fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"><rect x="50" y="6" width="108" height="108" rx="6"/><path d="M50 33h54M131 6v54M77 60h54M50 87h27M104 60v54M131 87h27"/></g>'+g_(draw("truck","#ff7a1a"),52,10,.2)+'<path d="M144 92l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffc81f"/></svg>'},
@@ -791,10 +792,9 @@ const FICHAS={
  rletras:{n:10,c:"#d3e6fb",name:"Repasa letras",desc:"Repasa la letra con el dedo",rounds:6,icon:tgIcon("ABC")},
  rnumeros:{n:11,c:"#ffe3a1",name:"Repasa números",desc:"Repasa el número y cuenta",rounds:10,icon:tgIcon("123")},
  rpalabras:{n:12,c:"#cdebd6",name:"Repasa palabras",desc:"Repasa la palabra con el dedo",rounds:5,icon:tgIcon("SOL")},
- reloj:{n:14,c:"#ffd2c4",name:"El reloj",desc:"Pon la hora en punto",rounds:5,icon:'<svg viewBox="0 0 200 120">'+g_(relojSVG(3),46,0,.4)+'</svg>'},
- ovejas:{n:15,c:"#cdebd6",name:"Cuenta ovejas",desc:"Cuenta y repasa el número",rounds:6,icon:'<svg viewBox="0 0 200 120">'+oveja(60,70,1.6)+oveja(140,64,1.6)+'</svg>'},
- abc:{n:16,c:"#ffe3a1",name:"Abecedario",desc:"Cada letra con su dibujo",rounds:27,icon:'<svg viewBox="0 0 200 120">'+g_(ABCD.abeja(),4,14,.8)+'<text x="150" y="90" text-anchor="middle" font-size="72" font-weight="700" fill="#e8504a" font-family="Quicksand,sans-serif">Aa</text></svg>'},
- pinta:{n:13,c:"#fcd6df",name:"Pinta animales",desc:"Elige un animal y píntalo",rounds:APAGES.length,icon:'<svg viewBox="0 0 200 120"><svg x="58" y="0" width="120" height="120" viewBox="0 0 300 300">'+pageSVG(APAGES[0],{zcabeza:"#ffc85c",zoreja1:"#b07a45",zoreja2:"#b07a45",zcuerpo:"#ffc85c",zpata1:"#ffc85c",zpata2:"#ffc85c",zmancha:"#b07a45",cielo:"#ffffff00",suelo:"#ffffff00",sol:"#ffffff00"},false).replace(/^<svg[^>]*>|<\/svg>$/g,"")+'</svg>'+PAL.slice(0,4).map((c,i)=>'<circle cx="'+(28+(i%2)*22)+'" cy="'+(42+(i/2|0)*24)+'" r="9" fill="'+c+'"/>').join("")+'</svg>'}
+ reloj:{n:13,c:"#ffd2c4",name:"El reloj",desc:"Pon la hora en punto",rounds:5,icon:'<svg viewBox="0 0 200 120">'+g_(relojSVG(3),46,0,.4)+'</svg>'},
+ ovejas:{n:14,c:"#cdebd6",name:"Cuenta ovejas",desc:"Cuenta y repasa el número",rounds:6,icon:'<svg viewBox="0 0 200 120">'+oveja(60,70,1.6)+oveja(140,64,1.6)+'</svg>'},
+ abc:{n:15,c:"#ffe3a1",name:"Abecedario",desc:"Cada letra con su dibujo",rounds:27,icon:'<svg viewBox="0 0 200 120">'+g_(ABI("abeja")(),4,14,.8)+'<text x="150" y="90" text-anchor="middle" font-size="72" font-weight="700" fill="#e8504a" font-family="Quicksand,sans-serif">Aa</text></svg>'},
 };
 const ALL={...GAMES,...FICHAS,pet:{c:"#cdebd6",name:"Chispitas"}};
 function maze(n){const o=Array(n*n).fill(0),seen=Array(n*n).fill(0),stk=[0];seen[0]=1;const D=[[1,0,-1,4],[2,1,0,8],[4,0,1,1],[8,-1,0,2]];
@@ -814,7 +814,7 @@ function makeSopa(){
 function makeUne(){const ks=shuffle(KEYS).slice(0,4),cs=ks.map(()=>pick(FUN));return{ks,cs,right:shuffle([0,1,2,3]),sil:lv("une")>=2&&Math.random()<.6,done:[],sel:null}}
 function makeOrd(){const k=pick(KEYS),n=lv("ordena")>=2?4:3,sz=[.4,.6,.8,1].slice(4-n);return{k,c:pick(FUN),sizes:shuffle(sz),sorted:sz,done:[]}}
 function fichaSay(g){
- if(g==="colorea"||g==="pinta")return"Elige un color y toca el dibujo para colorear "+(st.col?ART(PG()[st.col.p])+PG()[st.col.p].name:"");
+ if(g==="colorea")return"Elige un color y toca el dibujo para colorear "+(st.col?ART(PG()[st.col.p])+PG()[st.col.p].name:"");
  if(TG[g])return TG[g].say(TG[g].list[st.tg]);
  if(g==="traza")return"Traza "+TRACE[st.round%TRACE.length][0]+" con el dedo";
  if(g==="une")return st.une.sil?"Une cada dibujo con su sombra":"Une cada dibujo con su pareja";
@@ -827,7 +827,7 @@ function fichaSay(g){
 }
 function startFicha(g){
  st={...st,view:"ficha",game:g,round:0};
- if(g==="colorea"||g==="pinta")st.col={p:0,F:{},color:PAL[0]};
+ if(g==="colorea")st.col={p:0,F:{},color:PAL[0]};
  if(TG[g]){st.tz={hit:[],ink:""};st.tg=0}
  if(g==="une")st.une=makeUne();
  if(g==="laberinto")newLab();
@@ -847,12 +847,12 @@ function fichaWin(next,msg){tone(true);st.stars++;st.round++;save();say(msg||che
  const sg=document.querySelector(".stage");if(sg){sg.insertAdjacentHTML("beforeend",winBar())}}
 function goNext(){const next=pendNext;pendNext=null;busy=false;if(st.round>=FICHAS[st.game].rounds)return finish();next();st.q={say:[[fichaSay(st.game),"es"]]};render();say(st.q.say)}
 const ART=P=>P.kit?"a ":["vaca","tortuga","mariposa"].includes(P.name)?"la ":"el ";
-const PG=()=>st.game==="pinta"?APAGES:PAGES;
+const PG=()=>PAGES;
 const fills=()=>st.col.F[st.col.p]||(st.col.F[st.col.p]={});
 
 function fichaHTML(){
  const g=st.game,F=FICHAS[g];
- if(g==="colorea"||g==="pinta")return'<div class="thumbs">'+PG().map((P,i)=>'<button class="th'+(i===st.col.p?" on":"")+'" data-pg="'+i+'" aria-label="'+P.name+'">'+pageSVG(P,st.col.F[i]||{},false)+'</button>').join("")+'</div>'+pageSVG(PG()[st.col.p],fills(),true)
+ if(g==="colorea")return'<div class="thumbs">'+PG().map((P,i)=>'<button class="th'+(i===st.col.p?" on":"")+'" data-pg="'+i+'" aria-label="'+P.name+'">'+pageSVG(P,st.col.F[i]||{},false)+'</button>').join("")+'</div>'+pageSVG(PG()[st.col.p],fills(),true)
   +'<div class="pal">'+PAL.map(c=>'<button class="pc'+(c===st.col.color?" on":"")+'" data-pc="'+c+'" style="background:'+c+'" aria-label="color"></button>').join("")+'</div>'
   +'<div class="row2"><button class="small" id="clrcol">Borrar</button><button class="big" id="fin">¡Terminé!</button></div>';
  if(TG[g]){const T=TG[g],x=T.list[st.tg],d=T.d(x);return'<div class="thumbs">'+T.list.map((v,i)=>'<button class="th tgb'+(i===st.tg?" on":"")+'" data-tgi="'+i+'">'+v+'</button>').join("")+'</div><svg id="tz" viewBox="0 0 320 200">'+(T.extra?T.extra(x):"")+'<path d="'+d+'" fill="none" stroke="#efe9f7" stroke-width="'+(x.length>3?18:26)+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="#cbbfe0" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><path id="guide" d="'+d+'" fill="none" stroke="none"/><path id="ink" d="'+st.tz.ink+'" fill="none" stroke="#4fb0ee" stroke-width="'+(x.length>3?9:12)+'" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><g id="gd"></g></svg><button class="small" id="clrtz">Borrar</button>'}
@@ -1280,7 +1280,7 @@ app.addEventListener("click",e=>{
 });
 $("#av").innerHTML='<img src="img/chispitas-cara.png" alt="" draggable="false">';
 const h=window.claude?.hot;h?.snapshot(()=>st);
-const boot=d=>{if(d&&d.view&&(d.view==="menu"||ALL[d.game])&&!(d.view==="ficha"&&(d.game==="colorea"||d.game==="pinta")&&!(d.col&&d.col.F)))st={...st,...d};if(st.view==="pet")pm={mode:"",eyes:"open",mouth:"closed",msg:"",step:0,n:0,sleep:false};render()};
+const boot=d=>{if(d&&d.view&&(d.view==="menu"||ALL[d.game])&&!(d.view==="ficha"&&d.game==="colorea"&&!(d.col&&d.col.F)))st={...st,...d};if(st.view==="pet")pm={mode:"",eyes:"open",mouth:"closed",msg:"",step:0,n:0,sleep:false};render()};
 h?.ready?h.ready(boot):boot(h?.data);
 }
 </script>
