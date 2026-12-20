@@ -3,3 +3,9 @@ que reúne grabaciones de Freesound.org. Licencia: Creative Commons
 Reconocimiento-NoComercial (CC BY-NC). Uso personal, sin fines comerciales.
 Clips originales (ids de Freesound): 214759, 161303, 256452, 172299, 110011, 110010.
 https://github.com/karolpiczak/ESC-50
+
+Sonidos reales de animales (vaca, cerdo, perro, rana, oveja, gallina y gallo)
+recortados del mismo conjunto ESC-50 (CC BY-NC). Clips originales:
+vaca 2-103424-A, 1-69422-A; cerdo 5-103420-A, 3-253084-A; perro 2-118964-A, 4-191687-A;
+rana 5-156026-D, 2-52085-A; oveja 4-250864-A, 1-57795-A; gallina 2-75726-A, 2-120587-A;
+gallo 1-40730-A, 5-200334-B.
