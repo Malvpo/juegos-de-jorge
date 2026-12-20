@@ -1,0 +1,5 @@
+Maullidos reales de gato recortados del conjunto ESC-50 (K. J. Piczak, 2015),
+que reúne grabaciones de Freesound.org. Licencia: Creative Commons
+Reconocimiento-NoComercial (CC BY-NC). Uso personal, sin fines comerciales.
+Clips originales (ids de Freesound): 214759, 161303, 256452, 172299, 110011, 110010.
+https://github.com/karolpiczak/ESC-50
