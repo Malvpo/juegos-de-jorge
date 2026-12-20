@@ -45,9 +45,14 @@ body.fit .show .bs{width:auto;height:min(100cqh,260px)}body.fit .show .hen{width
 body.fit .show:has(.cmp){width:100%}
 
 /* Chispitas nuevo (dibujo en imagen) */
-.kit{aspect-ratio:422/521;width:46%}
+.kit{aspect-ratio:446/459;width:44%}
 .kit img{position:absolute;bottom:0;left:0;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none}
-.kit.k-happy img{width:110%;left:-8.6%}.kit.k-sleep img{width:116.3%;left:6.4%}.kit.k-eat img{width:114.2%;left:1.5%}
+.kit img{width:var(--w,100%);left:calc((100% - var(--w,100%)) / 2)}
+.kit.k-happy{--w:92%}.kit.k-eat{--w:107%}.kit.k-sleep{--w:137%}.kit.k-dirty{--w:86%}.kit.k-bath{--w:118%}.kit.k-jump{--w:124%}
+.kit.k-jump img{bottom:22%}
+.r-bano .kit.k-bath{bottom:3%;width:50%}
+.it img{width:clamp(44px,12vw,60px);height:clamp(44px,12vw,60px);object-fit:contain;pointer-events:none;display:block}
+.ghost img{width:100%;height:100%;object-fit:contain;display:block}
 .kit .dirt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .r-bano .kit{width:42%}.r-dormitorio .kit{width:42%}.r-cocina .kit{width:44%}
 .blanket{height:21%;bottom:3%}
@@ -1033,6 +1038,7 @@ const ITEMS={
  pelota:'<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" fill="#fff"/><path d="M40 12a28 28 0 0 1 0 56q-14-28 0-56z" fill="#ff6b6b"/><path d="M40 12a28 28 0 0 0 0 56q14-28 0-56z" fill="#4fb0ee"/><path d="M14 30q26 10 52 0" stroke="#ffd54a" stroke-width="7" fill="none"/><circle cx="30" cy="26" r="5" fill="#fff" opacity=".7"/></svg>',
  manta:'<svg viewBox="0 0 80 80"><path d="M8 26q32-14 64 0v32q-32 12-64 0z" fill="url(#g-blanket)"/><path d="M8 26q32-14 64 0v32q-32 12-64 0z" fill="url(#p-stars)"/><path d="M8 26q32-14 64 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/></svg>'
 };
+["pescado","leche","esponja","ducha","toalla","ovillo","raton","pelota"].forEach(k=>ITEMS[k]='<img src="img/item-'+k+'.png" alt="" draggable="false">');
 const NEEDS=[["food","Comida","#ff7a1a"],["clean","Limpieza","#2464e0"],["energy","Energía","#8e4bd6"],["fun","Diversión","#29a845"]];
 const NEEDMSG={food:"¡Tengo hambre!",clean:"¡Estoy sucio! ¿Me bañas?",energy:"Tengo mucho sueño…",fun:"¡Juega conmigo!"};
 const FOODMSG={pescado:"¡Qué rico el pescado!",leche:"¡Qué rica la leche!",croquetas:"¡Qué ricas las croquetas!"};
@@ -1058,10 +1064,10 @@ const petMsgText=()=>need()?NEEDMSG[need()]:"¡Hola, "+NAME+"! Soy Chispitas";
 function add(k,v){pet[k]=clamp(pet[k]+v);petSave();NEEDS.forEach(([n])=>{const b=$("#nb-"+n);if(b)b.style.width=pet[n]+"%"})}
 function petMsg(t){const b=$("#bub");if(b)b.textContent=t}
 function talk(t){petMsg(t);say(t)}
-const KIMG={open:"normal",happy:"feliz",sleep:"dormido",eat:"come"};
-const kitHTML=()=>{const k=pm.sleep?"sleep":pm.mouth==="open"?"eat":pm.eyes==="happy"?"happy":"open",d=Math.max(0,(50-pet.clean)/50);
- return'<div class="kit k-'+k+'" id="kit" role="img" aria-label="Chispitas"><img src="img/chispitas-'+KIMG[k]+'.png" alt="" draggable="false">'+(d>.05&&k!=="sleep"?'<svg class="dirt" viewBox="0 0 100 123"><g fill="#8a5a2b" opacity="'+(d*.75).toFixed(2)+'"><ellipse cx="28" cy="86" rx="6" ry="4"/><ellipse cx="62" cy="96" rx="5" ry="3.5"/><ellipse cx="70" cy="36" rx="5" ry="3.5"/><ellipse cx="22" cy="44" rx="4" ry="3"/><ellipse cx="50" cy="112" rx="4" ry="2.5"/></g></svg>':'')+'</div>'};
-function updKit(){const k=$("#kit");if(k){const c=k.getAttribute("class"),s=k.getAttribute("style");k.outerHTML=kitHTML();const n=$("#kit");n.setAttribute("class",c);if(s)n.setAttribute("style",s)}}
+const KIMG={open:"normal",happy:"feliz",sleep:"dormido",eat:"come",dirty:"sucio",bath:"banera",jump:"salta"};
+const kitHTML=()=>{const k=pm.sleep?"sleep":pm.jump?"jump":pm.mode==="bano"&&pm.step<3?"bath":pm.mouth==="open"?"eat":pm.eyes==="happy"?"happy":pet.clean<35?"dirty":"open";
+ return'<div class="kit k-'+k+'" id="kit" role="img" aria-label="Chispitas"><img src="img/chispitas-'+KIMG[k]+'.png" alt="" draggable="false"></div>'};
+function updKit(){const k=$("#kit");if(k){const j=k.classList.contains("jump"),s=k.getAttribute("style");k.outerHTML=kitHTML();const n=$("#kit");if(j)n.classList.add("jump");if(s)n.setAttribute("style",s)}}
 function fx(html,cls,x,y,ms){const f=$("#fx");if(!f)return;const d=document.createElement("div");d.className=cls;d.innerHTML=html;d.style.left=x+"%";d.style.top=y+"%";f.appendChild(d);if(ms)setTimeout(()=>d.remove(),ms);return d}
 // posición del dedo en % de la habitación
 function roomPt(x,y){const r=$("#room").getBoundingClientRect();return[(x-r.left)/r.width*100,(y-r.top)/r.height*100]}
@@ -1087,7 +1093,7 @@ function trayHTML(){const [room,items,help]=MODES[pm.mode]||MODES[""];
 function petRender(){const [room]=MODES[pm.mode]||MODES[""];
  app.innerHTML='<section class="stage">'+topBar("Chispitas","")+'<div class="needs">'+NEEDS.map(([k,l,c])=>'<div class="need">'+IC[k]+'<span>'+l+'</span><i><b id="nb-'+k+'" style="width:'+pet[k]+'%;background:'+c+'"></b></i></div>').join("")+'</div>'
  +'<div class="room r-'+room+(pm.sleep?" dark":"")+'" id="room"><svg class="bg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">'+ROOMS[room]+'</svg><div class="bub" id="bub">'+(pm.msg||petMsgText())+'</div>'
- +kitHTML()+(FRONT[room]||"")+(pm.sleep?BLANKET:"")+'<div id="fx"></div></div>'
+ +kitHTML()+(room==="bano"&&pm.mode==="bano"&&pm.step<3?"":FRONT[room]||"")+""+'<div id="fx"></div></div>'
  +'<div id="tools" class="tools">'+trayHTML()+'</div>'
  +'<div class="acts">'+ACTS.map(([k,l,ic])=>'<button class="act'+(pm.mode===k||(k==="mimos"&&!pm.mode)?" on":"")+'" data-act="'+k+'">'+ic+'<span>'+l+'</span></button>').join("")+'</div>'+pill("Miau")+'</section>';
 }
@@ -1101,7 +1107,7 @@ function setMode(m){stopPet();if(m==="mimos")m="";pm={...pm,mode:m,step:0,n:0,sl
 let pd=null;
 function petDown(e){if(st.view!=="pet"||busy)return;
  const it=e.target.closest("[data-item]");
- if(it){e.preventDefault();const sv=it.querySelector("svg"),r=sv.getBoundingClientRect(),w=r.width*1.5,g=document.createElement("div");g.className="ghost";g.innerHTML=sv.outerHTML;
+ if(it){e.preventDefault();const sv=it.querySelector("svg,img"),r=sv.getBoundingClientRect(),w=r.width*1.5,g=document.createElement("div");g.className="ghost";g.innerHTML=sv.outerHTML;
   g.style.width=g.style.height=w+"px";document.body.appendChild(g);it.classList.add("using");
   pd={k:it.dataset.item,it,g,w,r0:r,lx:0,ly:0,last:0,lh:0};try{it.setPointerCapture(e.pointerId)}catch(x){}petMove(e);return}
  if(e.target.closest("#kit")&&!pm.mode&&!pm.sleep){pd={k:"mano",lx:e.clientX,ly:e.clientY,dist:0,lh:0};e.preventDefault()}}
@@ -1120,7 +1126,7 @@ function petMove(e){if(!pd)return;const x=e.clientX,y=e.clientY;
  if(["ovillo","raton","pelota"].includes(pd.k)){const k=$("#kit");if(!k)return;const kr=k.getBoundingClientRect(),rr=$("#room").getBoundingClientRect();
   const off=Math.max(-26,Math.min(26,(x-(rr.left+rr.width/2))/rr.width*100));k.style.setProperty("--kx",off.toFixed(1)+"%");k.dataset.off=off;
   if(overKit(x,y,.05)&&Date.now()-(pm.lastCatch||0)>1100&&mv>18){pm.lastCatch=Date.now();if(pet.energy<5){talk("Estoy muy cansado. ¿Dormimos?");return}
-   k.classList.remove("jump");void k.getBoundingClientRect();k.classList.add("jump");meow();pm.n++;add("fun",10);add("energy",-3);add("clean",-2);fx(IC.spark,"spark",px,py,900);
+   pm.jump=true;updKit();clearTimeout(pm.jt);pm.jt=setTimeout(()=>{pm.jump=false;updKit()},700);meow();pm.n++;add("fun",10);add("energy",-3);add("clean",-2);fx(IC.spark,"spark",px,py,900);
    if(pm.n<5)petMsg(pick(["¡Te pillé!","¡Otra vez!"])+" ("+pm.n+" de 5)");
    else{busy=true;dropBack();setTimeout(()=>{busy=false;pm.mode="";pm.msg="";petRender();petStar("¡Qué divertido! ¡Gracias por jugar conmigo!")},900)}}}}
 function dropBack(){if(!pd||!pd.g)return;const g=pd.g,it=pd.it,r=pd.r0;g.style.transition="transform .35s";g.style.transform="translate("+(r.left-(pd.w-r.width)/2)+"px,"+(r.top-(pd.w-r.height)/2)+"px) scale(.67)";setTimeout(()=>{g.remove();it&&it.classList.remove("using")},360);pd=null}
