@@ -666,7 +666,7 @@ async function playNat(hs,parts,tok){for(let k=0;k<hs.length;k++){if(tok!==audTo
 function speakDev(parts){try{const s=speechSynthesis;s.cancel();parts.forEach(([t,l])=>{const u=new SpeechSynthesisUtterance(t);u.lang=l==="en"?"en-US":"es-ES";u.rate=VOZ.rate*(l==="en"?.92:1);u.pitch=1.05;const v=pickVoice(l);if(v){u.voice=v;u.lang=v.lang}s.speak(u)})}catch(e){}}
 function say(parts){parts=Array.isArray(parts)?parts:[[parts,"es"]];stopVoice();const tok=audTok;
  const hs=parts.map(([t,l])=>l==="fx"?"@"+t:AUD[l+"|"+String(t).trim()]);
- if(VOZ.nat!==false&&hs.every(Boolean)&&location.protocol.startsWith("http"))return playNat(hs,parts,tok);
+ if(VOZ.nat!==false&&hs.every(Boolean)&&location.protocol.startsWith("http")){hs.slice(1).forEach(h=>{try{fetch(h[0]==="@"?h.slice(1):"audio3/"+h+".mp3").catch(()=>{})}catch(e){}});return playNat(hs,parts,tok)}
  const fx=parts.filter(p=>p[1]==="fx");speakDev(parts.filter(p=>p[1]!=="fx"));if(fx.length)setTimeout(()=>{if(tok===audTok)try{SFX.src=fx[0][0];SFX.play()}catch(e){}},2200)}
 function vozFill(){const box=$("#vozlist");if(!box)return;
  box.innerHTML=[["es","Español","¡Hola, Jorge! ¿Jugamos?"],["en","Inglés (colores)","Red, blue, yellow!"]].map(([l,t,demo])=>{const vs=voices(l),cur=pickVoice(l);
