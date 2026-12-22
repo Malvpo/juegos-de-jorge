@@ -441,7 +441,8 @@ body:not(.fit)::before{content:"";position:fixed;inset:0;z-index:-1;background:u
 body:not(.fit){background:#fcfaf7}
 .qp{--k:.165;position:relative;isolation:isolate;background:none;border:0;border-image:none;border-radius:0;box-shadow:none;box-sizing:border-box;height:calc(576px*var(--k));min-width:calc(780px*var(--k));padding:calc(226px*var(--k)) calc(190px*var(--k)) calc(70px*var(--k)) calc(128px*var(--k));display:flex;align-items:center;gap:8px;filter:drop-shadow(0 4px 8px rgba(40,90,140,.15))}
 .qp::before{content:"";position:absolute;inset:0;z-index:-1;box-sizing:border-box;border-style:solid;border-color:transparent;border-width:0 calc(384px*var(--k)) 0 calc(300px*var(--k));border-image:url(img/nube2.webp) 0 384 0 300 fill stretch}
-.qp .qt{font-size:clamp(15px,4.4vw,22px);line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qp{justify-content:center;text-align:center}
+.qp .qt{text-align:center;flex:0 1 auto;font-size:clamp(15px,4.4vw,22px);line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .qp .spk{width:calc(220px*var(--k));height:calc(220px*var(--k));min-width:34px;min-height:34px}
 .qp:active{transform:translateY(2px) scale(.98)}
 body.fit .stage>.hint{background:rgba(255,255,255,.82);border-radius:999px;padding:2px 14px}
@@ -465,7 +466,7 @@ body.fit .stage:has(>.show>.hen)>.opts{flex:1 1 0!important}
 </head>
 <body>
 <header><div class="who"><div class="av" id="av"></div><div><b>Hola, Jorge</b><span>4 años · Aprendo y me divierto</span></div></div><button class="stars" id="starsbtn" style="margin-left:auto" aria-label="Mis pegatinas"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#f0b63f" stroke="#5a4b5e" stroke-width="1.5" stroke-linejoin="round" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><span id="score">0</span></button><button id="vozbtn" class="gear" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></header>
-<dialog id="stkdlg"><form method="dialog" class="vzhead"><b>Mis pegatinas</b><button aria-label="Cerrar">✕</button></form><div id="stkbody"></div></dialog><dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Ajustes</b><button aria-label="Cerrar">✕</button></form><h4>Tiempo de juego</h4><div id="timopts" class="tmos"></div><p class="vzhint" id="timused"></p><h4>Voz</h4><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 22 dic · 8) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
+<dialog id="stkdlg"><form method="dialog" class="vzhead"><b>Mis pegatinas</b><button aria-label="Cerrar">✕</button></form><div id="stkbody"></div></dialog><dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Ajustes</b><button aria-label="Cerrar">✕</button></form><h4>Tiempo de juego</h4><div id="timopts" class="tmos"></div><p class="vzhint" id="timused"></p><h4>Voz</h4><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 22 dic · 9) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
 <main id="app"></main>
 <script>
 {
@@ -633,7 +634,7 @@ function gallinero(slots){let s='<svg viewBox="0 0 300 332" class="one hen"><def
  +'<rect x="40" y="300" width="18" height="22" rx="4" fill="#9a6034"/><rect x="242" y="300" width="18" height="22" rx="4" fill="#9a6034"/>'
  +'<rect x="26" y="84" width="248" height="224" rx="16" fill="#9a6034"/><rect x="30" y="86" width="240" height="216" rx="14" fill="url(#hwd)"/>'
  +'<g stroke="#b9773f" stroke-width="2" opacity=".55">'+[70,110,150,190,230].map(x=>'<path d="M'+x+' 90v208"/>').join("")+'</g>'
- +'<path d="M12 96L150 16l138 80q6 4 0 10l-6 4-132-74L18 110l-6-4q-6-6 0-10z" fill="#b8362b"/><path d="M14 92L150 12l136 80q5 4 0 8L150 22 14 100q-5-4 0-8z" fill="url(#hrf)"/>'
+ +'<path d="M26 96L150 24l124 72z" fill="#9a6034"/><path d="M34 94L150 28l116 66z" fill="url(#hwd)"/><g stroke="#b9773f" stroke-width="2" opacity=".5"><path d="M110 52v40M190 52v40M70 74v20M230 74v20"/></g>'+'<path d="M12 96L150 16l138 80q6 4 0 10l-6 4-132-74L18 110l-6-4q-6-6 0-10z" fill="#b8362b"/><path d="M14 92L150 12l136 80q5 4 0 8L150 22 14 100q-5-4 0-8z" fill="url(#hrf)"/>'
  +'<path d="M60 72l90-52 90 52" stroke="#ff8f82" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>'
  +'<circle cx="150" cy="62" r="17" fill="#fff4dc" stroke="#9a6034" stroke-width="5"/><path d="M150 46v32M134 62h32" stroke="#9a6034" stroke-width="3"/>';
  [0,1,2].forEach(r=>{const y=100+r*66;[0,1,2].forEach(c=>{const x=42+c*74,v=slots[r*3+c];
