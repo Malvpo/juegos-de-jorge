@@ -443,11 +443,20 @@ body:not(.fit){background:#fcfaf7}
 body.fit .stage>.hint{background:rgba(255,255,255,.82);border-radius:999px;padding:2px 14px}
 body.fit .stage .abqw,body.fit .stage>.xinfo,body.fit .stage>.name{background:rgba(255,255,255,.88);border-radius:999px;padding:2px 18px;box-shadow:0 3px 8px rgba(40,90,140,.12)}
 @media (orientation:landscape) and (min-width:900px) and (min-height:560px){.qp{--k:.14}.qp .spk{width:50px;height:50px}.qp .spk svg{width:28px;height:28px}}
+
+/* ---------- Tarjetas semitransparentes y recuadro de recuento ---------- */
+body.fit .show.cnt{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;border-radius:32px;padding:clamp(10px,2dvh,22px);box-sizing:border-box;width:min(100%,680px);justify-self:center}
+.opt,.show .one,body.fit .show.frow>svg,body.fit .show.cnt,.cslot{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(10px) saturate(1.25);backdrop-filter:blur(10px) saturate(1.25);border-color:rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(40,80,120,.13),inset 0 0 0 2px rgba(255,255,255,.75)}
+.opt{display:grid;place-items:center;place-content:center}
+.opt>svg,.opt>img{margin:auto;display:block}
+.opt.lab{place-content:stretch}
+body.fit .stage .abqw{width:auto;min-width:min(60%,320px);box-sizing:border-box;align-self:center;justify-self:center}
+body.fit .show.frow>.gap{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </style>
 </head>
 <body>
 <header><div class="who"><div class="av" id="av"></div><div><b>Hola, Jorge</b><span>4 años · Aprendo y me divierto</span></div></div><button class="stars" id="starsbtn" style="margin-left:auto" aria-label="Mis pegatinas"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#f0b63f" stroke="#5a4b5e" stroke-width="1.5" stroke-linejoin="round" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><span id="score">0</span></button><button id="vozbtn" class="gear" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></header>
-<dialog id="stkdlg"><form method="dialog" class="vzhead"><b>Mis pegatinas</b><button aria-label="Cerrar">✕</button></form><div id="stkbody"></div></dialog><dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Ajustes</b><button aria-label="Cerrar">✕</button></form><h4>Tiempo de juego</h4><div id="timopts" class="tmos"></div><p class="vzhint" id="timused"></p><h4>Voz</h4><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 22 dic · 4) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
+<dialog id="stkdlg"><form method="dialog" class="vzhead"><b>Mis pegatinas</b><button aria-label="Cerrar">✕</button></form><div id="stkbody"></div></dialog><dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Ajustes</b><button aria-label="Cerrar">✕</button></form><h4>Tiempo de juego</h4><div id="timopts" class="tmos"></div><p class="vzhint" id="timused"></p><h4>Voz</h4><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 22 dic · 5) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
 <main id="app"></main>
 <script>
 {
