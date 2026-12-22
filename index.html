@@ -196,7 +196,8 @@ h2{font-size:clamp(24px,5vw,30px);font-weight:700;margin:24px 4px 12px;line-heig
 .art{order:-1;width:100%;aspect-ratio:1.3;border-radius:21px;background:radial-gradient(circle at 22% 14%,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 52%),radial-gradient(circle at 92% 100%,rgba(255,255,255,.35) 0,rgba(255,255,255,0) 40%),linear-gradient(160deg,color-mix(in srgb,var(--t) 55%,#fff),var(--t));box-shadow:inset 0 -3px 0 rgba(70,50,110,.06);overflow:hidden}
 .art>svg{width:80%;height:80%}
 .art2{display:block}
-.agrp{position:absolute;inset:0;transition:transform .25s}.ai{position:absolute;height:auto;filter:drop-shadow(0 4px 3px rgba(60,40,90,.22));pointer-events:none}.ai.shadow{filter:brightness(0) opacity(.5)}
+.agrp{position:absolute;inset:0;opacity:0;transition:opacity .2s}
+.agrp.on{opacity:1}.ai{position:absolute;height:auto;filter:drop-shadow(0 4px 3px rgba(60,40,90,.22));pointer-events:none}.ai.shadow{filter:brightness(0) opacity(.5)}
 .abd{position:absolute;font-style:normal;font-weight:800;color:#fff;font-size:20px;min-width:32px;height:32px;padding:0 6px;border-radius:16px;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 3px 6px rgba(60,40,90,.2)}
 .ablk{position:absolute;font-style:normal;font-weight:800;color:#fff;font-size:clamp(20px,6.5vw,34px);width:28%;aspect-ratio:1;border-radius:24%;display:grid;place-items:center;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.35),0 5px 8px rgba(60,40,90,.22);text-shadow:0 2px 0 rgba(0,0,0,.12)}
 .acard{position:absolute;width:36%;aspect-ratio:.78;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 12px rgba(60,40,90,.22);font-style:normal}.acard.back{background:linear-gradient(150deg,#b39cff,#7c5cf0);color:#fff;font-size:30px;font-weight:800;border:3px solid #fff}.acard img{width:84%}
@@ -464,7 +465,7 @@ body.fit .stage:has(>.show>.hen)>.opts{flex:1 1 0!important}
 </head>
 <body>
 <header><div class="who"><div class="av" id="av"></div><div><b>Hola, Jorge</b><span>4 años · Aprendo y me divierto</span></div></div><button class="stars" id="starsbtn" style="margin-left:auto" aria-label="Mis pegatinas"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#f0b63f" stroke="#5a4b5e" stroke-width="1.5" stroke-linejoin="round" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><span id="score">0</span></button><button id="vozbtn" class="gear" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></header>
-<dialog id="stkdlg"><form method="dialog" class="vzhead"><b>Mis pegatinas</b><button aria-label="Cerrar">✕</button></form><div id="stkbody"></div></dialog><dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Ajustes</b><button aria-label="Cerrar">✕</button></form><h4>Tiempo de juego</h4><div id="timopts" class="tmos"></div><p class="vzhint" id="timused"></p><h4>Voz</h4><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 22 dic · 7) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
+<dialog id="stkdlg"><form method="dialog" class="vzhead"><b>Mis pegatinas</b><button aria-label="Cerrar">✕</button></form><div id="stkbody"></div></dialog><dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Ajustes</b><button aria-label="Cerrar">✕</button></form><h4>Tiempo de juego</h4><div id="timopts" class="tmos"></div><p class="vzhint" id="timused"></p><h4>Voz</h4><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 22 dic · 8) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
 <main id="app"></main>
 <script>
 {
@@ -1662,7 +1663,7 @@ const ARTS={
  come:()=>AI("animal-conejo.webp",4,6,52)+AI("food-zanahoria.webp",52,28,42,18),
  oca:()=>AI("animal-pato.webp",4,10,48)+'<i class="adie" style="left:56%;top:40%">'+ocDie(5)+'</i>'+AI("chispitas-normal.png",54,2,30,8),
  pizza:()=>AI("pizza-base.webp",18,2,64)+AI("pz-tomate.webp",2,54,22,-10)+AI("pz-champi.webp",78,52,20,12)+AI("pz-aceitunas.webp",78,4,20),
- ciclo:()=>AI("cyc-huevo.webp",2,44,24)+AI("cyc-pollito.webp",30,34,28)+AI("cyc-gallina.webp",60,8,40),
+ ciclo:()=>AI("cyc-oruga.webp",0,50,42)+AI("cyc-crisalida.webp",33,0,34)+AI("cyc-mariposa.webp",56,36,44,8),
  letras:()=>ABK("J",6,24,"#4f8df7",-8)+ABK("O",36,32,"#ff6f91",4)+ABK("R",66,20,"#ffb020",9),
  empieza:()=>AI("abc-manzana.webp",4,10,52)+ABK("M",62,30,"#ff6f91",8),
  abc:()=>AI("abc-abeja.webp",2,12,52)+ABK("A",58,10,"#ffb020",-6)+ABK("a",66,50,"#4f8df7",8,24),
@@ -1876,14 +1877,14 @@ app.addEventListener("click",e=>{if(st.game!=="arena")return;const b=e.target.cl
  if(e.target.closest("#arfin")&&!busy)return fichaWin(()=>{AR.w=0},"¡Qué bonito te ha quedado!")});
 
 // Centra y ajusta automáticamente cada portada del menú dentro de su recuadro
-function fitArt(a){if(!a.classList.contains("art2"))return;let g=a.querySelector(":scope>.agrp");
+function fitArt(a,force){if(!a.classList.contains("art2"))return;const W=a.offsetWidth+"x"+a.offsetHeight;if(!force&&a.dataset.fit===W)return;a.dataset.fit=W;let g=a.querySelector(":scope>.agrp");
  if(!g){g=document.createElement("div");g.className="agrp";[...a.children].forEach(c=>g.appendChild(c));a.appendChild(g)}
  g.style.transform="";const A=a.getBoundingClientRect();if(!A.width)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
  g.querySelectorAll(":scope>*").forEach(c=>{if(c.classList.contains("abd"))return;const r=c.getBoundingClientRect();if(r.width<2||r.height<2)return;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});
- if(x1<=x0)return;const uw=x1-x0,uh=y1-y0,s=Math.min(1.15,A.width*.88/uw,A.height*.86/uh),cx=(x0+x1)/2-A.left,cy=(y0+y1)/2-A.top;
- g.style.transformOrigin=cx+"px "+cy+"px";g.style.transform="translate("+(A.width/2-cx)+"px,"+(A.height/2-cy)+"px) scale("+s+")"}
+ if(x1<=x0){g.classList.add("on");return}const uw=x1-x0,uh=y1-y0,s=Math.min(1.15,A.width*.88/uw,A.height*.86/uh),cx=(x0+x1)/2-A.left,cy=(y0+y1)/2-A.top;
+ g.style.transformOrigin=cx+"px "+cy+"px";g.style.transform="translate("+(A.width/2-cx)+"px,"+(A.height/2-cy)+"px) scale("+s+")";if([...g.querySelectorAll("img")].every(i=>i.complete))g.classList.add("on")}
 function fitArts(){document.querySelectorAll(".art.art2").forEach(fitArt)}
-document.addEventListener("load",e=>{const a=e.target.closest&&e.target.closest(".art2");if(a)fitArt(a)},true);
+document.addEventListener("load",e=>{const a=e.target.closest&&e.target.closest(".art2");if(a)fitArt(a,true)},true);
 addEventListener("resize",()=>requestAnimationFrame(fitArts));
 
 // Arrastrar piezas del puzle y dibujos de clasifica (también se puede tocar la pieza y luego su sitio)
