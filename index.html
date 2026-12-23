@@ -432,12 +432,12 @@ body.fit .stage:not(:has(>.show>.gap,>.show .cmp)):is(:has(>.show+.opts),:has(>.
 
 
 /* ---------- Fondos ilustrados y nube de enunciados ---------- */
-body.fit .stage{background:url(img/bg-campo3.webp) center bottom/cover no-repeat,#bfe6fb}
+body.fit .stage{background:url(img/bg-prado.webp) center bottom/cover no-repeat,#bfe6fb}
 body.fit[data-sec=letras] .stage{background:url(img/bg-jardin.webp) center bottom/cover no-repeat,#bfe6fb}
 body.fit[data-sec=numeros] .stage{background:url(img/bg-granja.webp) center bottom/cover no-repeat,#bfe6fb}
 body.fit[data-sec=fichas] .stage{background:url(img/bg-mesa.webp) center bottom/cover no-repeat,#fbf0d6}
 body.fit .stage:has(#room){background:linear-gradient(170deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c))}
-body:not(.fit)::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/bg-campo1.webp) center bottom/cover no-repeat,#bfe6fb;opacity:.55}
+body:not(.fit)::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/bg-campo3.webp) center bottom/cover no-repeat,#bfe6fb;opacity:.55}
 body:not(.fit){background:#fcfaf7}
 .qp{--k:.165;position:relative;isolation:isolate;background:none;border:0;border-image:none;border-radius:0;box-shadow:none;box-sizing:border-box;height:calc(576px*var(--k));min-width:calc(780px*var(--k));padding:calc(226px*var(--k)) calc(190px*var(--k)) calc(70px*var(--k)) calc(128px*var(--k));display:flex;align-items:center;gap:8px;filter:drop-shadow(0 4px 8px rgba(40,90,140,.15))}
 .qp::before{content:"";position:absolute;inset:0;z-index:-1;box-sizing:border-box;border-style:solid;border-color:transparent;border-width:0 calc(384px*var(--k)) 0 calc(300px*var(--k));border-image:url(img/nube2.webp) 0 384 0 300 fill stretch}
@@ -466,7 +466,7 @@ body.fit .stage:has(>.show>.hen)>.opts{flex:1 1 0!important}
 </head>
 <body>
 <header><div class="who"><div class="av" id="av"></div><div><b>Hola, Jorge</b><span>4 años · Aprendo y me divierto</span></div></div><button class="stars" id="starsbtn" style="margin-left:auto" aria-label="Mis pegatinas"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#f0b63f" stroke="#5a4b5e" stroke-width="1.5" stroke-linejoin="round" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><span id="score">0</span></button><button id="vozbtn" class="gear" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></header>
-<dialog id="stkdlg"><form method="dialog" class="vzhead"><b>Mis pegatinas</b><button aria-label="Cerrar">✕</button></form><div id="stkbody"></div></dialog><dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Ajustes</b><button aria-label="Cerrar">✕</button></form><h4>Tiempo de juego</h4><div id="timopts" class="tmos"></div><p class="vzhint" id="timused"></p><h4>Voz</h4><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 22 dic · 9) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
+<dialog id="stkdlg"><form method="dialog" class="vzhead"><b>Mis pegatinas</b><button aria-label="Cerrar">✕</button></form><div id="stkbody"></div></dialog><dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Ajustes</b><button aria-label="Cerrar">✕</button></form><h4>Tiempo de juego</h4><div id="timopts" class="tmos"></div><p class="vzhint" id="timused"></p><h4>Voz</h4><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 23 dic) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
 <main id="app"></main>
 <script>
 {
@@ -643,7 +643,7 @@ function gallinero(slots){let s='<svg viewBox="0 0 300 332" class="one hen"><def
   const cx=x+34,cy=y+36;if(v==="h")s+='<g transform="translate('+cx+' '+(cy-2)+') scale(1.42)">'+huevo(0,0)+'</g>';if(v==="p")s+='<g transform="translate('+cx+' '+(cy-4)+') scale(1.4)">'+pollito(0,0)+'</g>'})});
  return s+'</svg>'}
 const NUMC=["#9a62d8","#3aa04a","#e64f9b","#2f86d6","#ec7a37"];
-const oveja=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><rect x="-12" y="8" width="5" height="12" rx="2.5" fill="#6b5a5a"/><rect x="6" y="8" width="5" height="12" rx="2.5" fill="#6b5a5a"/>'
+const oveja=(x,y,s)=>{s=s||1;const w=44*s,h=w*899/817;return'<image href="img/oveja.webp" x="'+(x-w/2)+'" y="'+(y+18*s-h)+'" width="'+w+'" height="'+h+'"/>'};
  +'<g fill="#e7e4ef">'+[[-12,4],[0,7],[12,4],[-16,-4],[16,-4],[-8,-10],[6,-11]].map(([a,b])=>'<circle cx="'+a+'" cy="'+(b+2)+'" r="9"/>').join("")+'</g><g fill="#fff">'+[[-12,4],[0,7],[12,4],[-16,-4],[16,-4],[-8,-10],[6,-11],[0,-2]].map(([a,b])=>'<circle cx="'+a+'" cy="'+b+'" r="9"/>').join("")+'</g>'
  +'<ellipse cx="-22" cy="-6" rx="4" ry="6" transform="rotate(-30 -22 -6)" fill="#f2cfae"/><ellipse cx="-17" cy="-3" rx="8" ry="9" fill="#fbe3c8"/><circle cx="-20" cy="-5" r="1.7" fill="#3b2f4a"/><circle cx="-13" cy="-5" r="1.7" fill="#3b2f4a"/><path d="M-19 1q2.5 2 5 0" stroke="#3b2f4a" stroke-width="1.4" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="-20" cy="-12" r="4"/><circle cx="-14" cy="-13" r="4"/></g></g>';
 const granja='<rect x="-400" y="-300" width="1120" height="800" fill="#dff3ff"/><circle cx="292" cy="26" r="14" fill="#ffe27a"/><path d="M30 34a10 10 0 0 1 18-5 8 8 0 0 1 14 3 6 6 0 0 1-1 12H32a6 6 0 0 1-2-10z" fill="#fff"/><path d="M-400 150q560-26 1120 0v350H-400z" fill="#c9eeb0"/><g stroke="#f2e3c6" stroke-width="5" stroke-linecap="round">'+[0,1,2,3,4,5,6].map(i=>'<path d="M'+(180+i*22)+' 154v-30"/>').join("")+'<path d="M176 132h140M176 146h140"/></g><path d="M-400 172q560-14 1120 0v330H-400z" fill="#b5e497"/>';
@@ -987,7 +987,7 @@ const TG={
  rnumeros:{list:["1","2","3","4","5","6","7","8","9","10"],say:x=>"Repasa el número "+NUM[+x]+" y cuenta las estrellas.",
   d:x=>word(x,x.length>1?14:50,30,1.3),extra:x=>Array.from({length:+x},(_,i)=>'<path transform="translate('+(214+(i%2)*46)+' '+(22+(i/2|0)*34)+') scale(1.15)" fill="#ffc85c" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/>').join("")},
  ovejas:{list:["1","2","3","4","5","6"],say:x=>"Cuenta las ovejas y repasa el número "+NUM[+x]+".",d:x=>word(x,46,38,1.15),
-  extra:x=>granja+Array.from({length:+x},(_,i)=>oveja(206+(i%3)*42,(+x>3?100:128)+(i/3|0)*44,1.25)).join("")},
+  extra:x=>granja+Array.from({length:+x},(_,i)=>oveja(198+(i%3)*47,(+x>3?98:130)+(i/3|0)*50,1.25)).join("")},
  rpalabras:{list:["JORGE","CASA","MESA","COCHE","PELOTA","UVA","MANZANA","PLATANO","QUESO","LECHE","SOL","OSO","PATO","VACA","GATO"],say:x=>"Repasa la palabra "+(x==="JORGE"?"Jorge. ¡Es tu nombre!":x==="PLATANO"?"plátano":x.toLowerCase())+".",
   ico:{CASA:"abc-casa.webp",MESA:"w-mesa.webp",COCHE:"v-racer-red.webp",PELOTA:"item-pelota.png",UVA:"abc-uvas.webp",MANZANA:"abc-manzana.webp",PLATANO:"food-platano.webp",QUESO:"abc-queso.webp",LECHE:"item-leche.png",SOL:"abc-sol.webp",OSO:"abc-oso.webp",PATO:"animal-pato.webp",VACA:"animal-vaca.webp",GATO:"chispitas-normal.png"},
   d:x=>{const w=x.length*80-20,s=Math.min(1.1,296/w);return word(x,(320-w*s)/2,(200-100*s)/2,s)}}
@@ -1827,7 +1827,9 @@ Object.assign(ARTS,{
  puzle:()=>'<i class="apz">'+[0,1,2,3].map(i=>'<i style="background-position:'+(i%2*100)+'% '+((i/2|0)*100)+'%'+(i===3?';transform:translate(18%,14%) rotate(12deg)':'')+'"></i>').join("")+'</i>',
  clasifica:()=>AI("animal-vaca.webp",4,10,42,-4)+AI("v-truck-blue.webp",52,24,44,5)+ABD("✓",80,6,"#3fae3a"),
  musica:()=>AI("chispitas-xilofono.webp",8,2,84),
- arena:()=>'<svg class="atr" viewBox="0 30 200 90" style="inset:6% 4%;width:92%;height:88%"><rect x="6" y="40" width="188" height="76" rx="16" fill="#c98f55"/><rect x="16" y="48" width="168" height="60" rx="11" fill="#f0d59d"/><path d="M28 70q20-8 40 0t40 0" stroke="#c99b5c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M96 100V74h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v26z" fill="#f6dfa8" stroke="#b98b4f" stroke-width="3" stroke-linejoin="round"/><path d="M116 100v-12a6 6 0 0 1 12 0v12z" fill="#c99b5c"/><path d="M104 66V44" stroke="#7a5236" stroke-width="3"/><path d="M104 44l16 5-16 5z" fill="#ef4b4b"/><path d="M40 96l10-34h18l10 34z" fill="#4fb0ee" stroke="#2f7fc0" stroke-width="3" stroke-linejoin="round"/><path d="M46 62q13-16 26 0" stroke="#2f7fc0" stroke-width="3" fill="none"/></svg>'});
+ ovejas:()=>AI("oveja.webp",4,8,46,-4)+AI("oveja.webp",50,16,42,5),
+ arena:()=>AI("arenero.webp",8,6,84),
+ arenaOLD:()=>'<svg class="atr" viewBox="0 30 200 90" style="inset:6% 4%;width:92%;height:88%"><rect x="6" y="40" width="188" height="76" rx="16" fill="#c98f55"/><rect x="16" y="48" width="168" height="60" rx="11" fill="#f0d59d"/><path d="M28 70q20-8 40 0t40 0" stroke="#c99b5c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M96 100V74h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v26z" fill="#f6dfa8" stroke="#b98b4f" stroke-width="3" stroke-linejoin="round"/><path d="M116 100v-12a6 6 0 0 1 12 0v12z" fill="#c99b5c"/><path d="M104 66V44" stroke="#7a5236" stroke-width="3"/><path d="M104 44l16 5-16 5z" fill="#ef4b4b"/><path d="M40 96l10-34h18l10 34z" fill="#4fb0ee" stroke="#2f7fc0" stroke-width="3" stroke-linejoin="round"/><path d="M46 62q13-16 26 0" stroke="#2f7fc0" stroke-width="3" fill="none"/></svg>'});
 // ---------- Cajón de arena: dibujar con el dedo, rastrillo, moldes y decoraciones ----------
 const ARP={castillo:"M-50 40V-20h12v-12h10v12h10v-12h10v12h10v-12h10v12h10v12h10v-12h10V40z M-8 40v-22a8 8 0 0 1 16 0v22z",
  torre:"M-26 44V-20h-8v-24h12v10h10v-10h12v10h10v-10h12v24h-8V44z",
