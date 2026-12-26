@@ -1970,6 +1970,7 @@ document.addEventListener("touchmove",e=>{if(e.touches.length>1)return e.prevent
 const h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(()=>st);
 const boot=d=>{if(d&&d.view&&(d.view==="menu"||ALL[d.game])&&!(d.view==="ficha"&&d.game==="colorea"&&!(d.col&&d.col.F)))st={...st,...d};if(st.view==="pet")pm={mode:"",eyes:"open",mouth:"closed",msg:"",step:0,n:0,sleep:false};render()};
 h&&h.ready?h.ready(boot):boot(h&&h.data);
+if(/^#t=\w+$/.test(location.hash))setTimeout(()=>{try{start(location.hash.slice(3))}catch(e){console.error("start "+e)}},400);
 }
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
