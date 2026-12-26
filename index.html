@@ -127,7 +127,7 @@ h2{font-size:clamp(24px,5vw,30px);font-weight:700;margin:24px 4px 12px;line-heig
 .hero .need i{background:rgba(255,255,255,.7)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .tile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;background:var(--tile);border-radius:34px;padding:16px 16px 16px 22px;min-height:140px;overflow:hidden;box-shadow:var(--sh);transition:transform .15s}
-.tile:hover{transform:translateY(-3px)}.tile:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.tile:hover{transform:translateY(-3px)}}.tile:active{filter:brightness(.96)}
 .tile b{display:block;font-size:clamp(21px,4.6vw,24px);font-weight:700;line-height:1.08}
 .tile span{display:block;margin-top:6px;font-size:15px;color:var(--mute);line-height:1.25}
 .tile em{display:inline-block;margin-bottom:6px;font-style:normal;font-size:13px;font-weight:700;color:#6b5f78;background:color-mix(in srgb,var(--t) 55%,#fff);border-radius:999px;padding:2px 10px}
@@ -471,12 +471,14 @@ body.fit[data-sec=numeros] .stage{background-image:url(img/bgh-granja.webp)}
 body.fit .stage:has(#room){background-image:linear-gradient(170deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c))}
 body:not(.fit)::before{background-image:url(img/bgh-menu.webp)}
 }
+#sub{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translate(-50%,8px);max-width:min(92vw,640px);width:max-content;box-sizing:border-box;padding:8px 18px;border-radius:18px;background:rgba(45,35,70,.84);color:#fff;font-weight:700;font-size:clamp(16px,4.2vw,21px);line-height:1.25;text-align:center;pointer-events:none;z-index:50;opacity:0;transition:opacity .25s,transform .25s}
+#sub.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 <header><div class="who"><div class="av" id="av"></div><div><b>Hola, Jorge</b><span>4 años · Aprendo y me divierto</span></div></div><button class="stars" id="starsbtn" style="margin-left:auto" aria-label="Mis pegatinas"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#f0b63f" stroke="#5a4b5e" stroke-width="1.5" stroke-linejoin="round" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><span id="score">0</span></button><button id="vozbtn" class="gear" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></header>
-<dialog id="stkdlg"><form method="dialog" class="vzhead"><b>Mis pegatinas</b><button aria-label="Cerrar">✕</button></form><div id="stkbody"></div></dialog><dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Ajustes</b><button aria-label="Cerrar">✕</button></form><h4>Tiempo de juego</h4><div id="timopts" class="tmos"></div><p class="vzhint" id="timused"></p><h4>Voz</h4><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 23 dic · 2) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
-<main id="app"></main>
+<dialog id="stkdlg"><form method="dialog" class="vzhead"><b>Mis pegatinas</b><button aria-label="Cerrar">✕</button></form><div id="stkbody"></div></dialog><dialog id="vozdlg"><form method="dialog" class="vzhead"><b>Ajustes</b><button aria-label="Cerrar">✕</button></form><h4>Subtítulos</h4><label class="vzr"><input type="checkbox" id="subon"> Mostrar por escrito lo que dice la voz</label><h4>Tiempo de juego</h4><div id="timopts" class="tmos"></div><p class="vzhint" id="timused"></p><h4>Voz</h4><label class="vzr vznat"><input type="checkbox" id="vznat"> Voz natural grabada (recomendada)</label><p class="vzhint">(Versión 26 dic) Si la quitas, o en frases sin grabar, se usa una voz del dispositivo. Toca una para oírla. Las marcadas con ★ suenan más naturales.</p><label class="vzr">Velocidad<input type="range" id="vzrate" min="0.6" max="1.2" step="0.05"></label><div id="vozlist"></div></dialog>
+<main id="app"></main><div id="sub" aria-live="polite"></div>
 <script>
 {
 const NAME="Jorge";
@@ -842,14 +844,17 @@ function playClip(h,tok){return new Promise((ok,ko)=>{if(tok!==audTok)return ok(
  VA.src=h[0]==="@"?h.slice(1):"audio3/"+h+".mp3";const p=VA.play();if(p)p.catch(e=>{cl();ko(e)})})}
 async function playNat(hs,parts,tok){for(let k=0;k<hs.length;k++){if(tok!==audTok)return;try{await playClip(hs[k],tok)}catch(e){if(tok===audTok)speakDev(parts.slice(k).filter(p=>p[1]!=="fx"));return}}}
 function speakDev(parts){try{const s=speechSynthesis;s.cancel();parts.forEach(([t,l])=>{const u=new SpeechSynthesisUtterance(t);u.lang=l==="en"?"en-US":"es-ES";u.rate=VOZ.rate*(l==="en"?.92:1);u.pitch=1.05;const v=pickVoice(l);if(v){u.voice=v;u.lang=v.lang}s.speak(u)})}catch(e){}}
-function say(parts){parts=Array.isArray(parts)?parts:[[parts,"es"]];stopVoice();const tok=audTok;
+let subT=0;function showSub(parts){const el=document.getElementById("sub");if(!el)return;clearTimeout(subT);
+ const t=parts.filter(p=>p[1]!=="fx").map(p=>String(p[0]).trim()).join(" ").replace(/\s+/g," ").trim();
+ if(VOZ.sub===false||!t){el.classList.remove("on");return}el.textContent=t;el.classList.add("on");subT=setTimeout(()=>el.classList.remove("on"),Math.min(9000,1800+t.length*75))}
+function say(parts){parts=Array.isArray(parts)?parts:[[parts,"es"]];stopVoice();const tok=audTok;showSub(parts);
  const hs=parts.map(([t,l])=>l==="fx"?"@"+t:AUD[l+"|"+String(t).trim()]);
  if(VOZ.nat!==false&&hs.every(Boolean)&&location.protocol.startsWith("http")){hs.slice(1).forEach(h=>{try{fetch(h[0]==="@"?h.slice(1):"audio3/"+h+".mp3").catch(()=>{})}catch(e){}});return playNat(hs,parts,tok)}
  const fx=parts.filter(p=>p[1]==="fx");speakDev(parts.filter(p=>p[1]!=="fx"));if(fx.length)setTimeout(()=>{if(tok===audTok)try{SFX.src=fx[0][0];SFX.play()}catch(e){}},2200)}
 function vozFill(){const box=$("#vozlist");if(!box)return;
  box.innerHTML=[["es","Español","¡Hola Jorge! ¿Jugamos?"],["en","Inglés (colores)","Red, blue, yellow!"]].map(([l,t,demo])=>{const vs=voices(l),cur=pickVoice(l);
   return '<h4>'+t+'</h4>'+(vs.length?vs.slice(0,12).map(v=>'<button class="vz'+(cur&&v.name===cur.name?' on':'')+'" data-vz="'+l+'" data-vn="'+v.name.replace(/"/g,"&quot;")+'" data-demo="'+demo+'"><span>'+v.name.replace(/</g,"&lt;")+'</span><small>'+v.lang+(vScore(v,l)>=40?' · ★ recomendada':'')+'</small></button>').join(""):'<p class="vzno">No hay voces en este idioma en tu dispositivo.</p>')}).join("")
- $("#vzrate").value=VOZ.rate;$("#vznat").checked=VOZ.nat!==false}
+ $("#vzrate").value=VOZ.rate;$("#vznat").checked=VOZ.nat!==false;$("#subon").checked=VOZ.sub!==false}
 function saveVoz(){try{localStorage.setItem("peques-voz",JSON.stringify(VOZ))}catch(e){}}
 let ac;function tone(ok){try{ac=ac||new AudioContext();const n=ac.currentTime;(ok?[523,659,784]:[220,180]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type=ok?"triangle":"sine";g.gain.setValueAtTime(.2,n+i*.12);g.gain.exponentialRampToValueAtTime(.001,n+i*.12+.25);o.connect(g).connect(ac.destination);o.start(n+i*.12);o.stop(n+i*.12+.3)})}catch(e){}}
 function vroom(){try{ac=ac||new AudioContext();const n=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="sawtooth";o.frequency.setValueAtTime(70,n);o.frequency.exponentialRampToValueAtTime(220,n+.5);g.gain.setValueAtTime(.08,n);g.gain.exponentialRampToValueAtTime(.001,n+.6);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.6)}catch(e){}}
@@ -1695,7 +1700,7 @@ const ATRC=["#4f8df7","#ff6f91","#3fae3a","#ff9f43"];
 const ATR=(t,sc,c)=>{const n=t.length,w=n*80-20,x0=(200-w*sc)/2,y0=(154-100*sc)/2+4;let g="";
  [...t].forEach((ch,i)=>{const d=tf(GL[ch],x0+i*80*sc,y0,sc),col=ATRC[i%4];g+='<path d="'+d+'" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="4.6" stroke-dasharray=".1 8.5" stroke-linecap="round"/>'});
  return'<svg class="atr" viewBox="0 0 200 154"><g style="filter:drop-shadow(0 3px 3px rgba(60,40,90,.18))">'+g+'</g></svg>'};
-const tileArt=(k,g)=>{try{if(ARTS[k])return'<div class="art art2">'+ARTS[k]()+'</div>'}catch(e){}return'<div class="art">'+g.icon+'</div>'};
+const tileArt=(k,g)=>{try{if(ARTS[k])return'<div class="art art2">'+ARTS[k]().replace(/src="img\/(?!t\/)([^"]+)\.(webp|png)"/g,'src="img/t/$1.webp" decoding="async"')+'</div>'}catch(e){}return'<div class="art">'+g.icon+'</div>'};
 const tileHTML=([k,g])=>'<button class="tile" style="--t:'+g.c+'" data-g="'+k+'"><div><b>'+g.name+'</b><span>'+g.desc+'</span></div>'+tileArt(k,g)+'</button>';
 function heroHTML(){petDecay();return'<button class="hero" data-g="pet"><div><b>Chispitas</b><span class="msg">'+(need()?NEEDMSG[need()]:"¡Hola "+NAME+"! Ven a cuidarme")+'</span><div class="needs mini">'+NEEDS.map(([k,l,c])=>'<div class="need">'+IC[k]+'<i><b style="width:'+pet[k]+'%;background:'+c+'"></b></i></div>').join("")+'</div><span class="cont">Cuidar</span></div><div class="hk">'+'<img src="img/chispitas-'+(pet.energy<25?"dormido":pet.clean<35?"sucio":pet.food<35?"hambre":pet.fun<35?"triste":"normal")+'.png" alt="Chispitas" draggable="false">'+'</div></button>'}
 // Inicio: cada vez que se abre la app salen 4 juegos distintos a los de la vez anterior,
@@ -1757,6 +1762,7 @@ $("#starsbtn").addEventListener("click",()=>{$("#stkbody").innerHTML=stkHTML();$
 $("#vozbtn").addEventListener("click",()=>{$("#vozdlg").showModal();vozFill()});
 $("#vozlist").addEventListener("click",e=>{const b=e.target.closest(".vz");if(!b)return;VOZ[b.dataset.vz]=b.dataset.vn;saveVoz();vozFill();say([[b.dataset.demo,b.dataset.vz]])});
 $("#vznat").addEventListener("change",e=>{VOZ.nat=e.target.checked;saveVoz();say("¡Hola Jorge! ¿Jugamos?")});
+$("#subon").addEventListener("change",e=>{VOZ.sub=e.target.checked;saveVoz();say("¡Hola Jorge! ¿Jugamos?")});
 $("#vzrate").addEventListener("change",e=>{VOZ.rate=+e.target.value;saveVoz();say("Así hablo ahora")});
 // Encaja cada dibujo en su recuadro o círculo: recorta el viewBox al contorno real del dibujo
 function fitSVG(svg,pad){if(svg.dataset.fit)return;let b;try{b=svg.getBBox()}catch(e){return}if(!b.width||!b.height)return;const p=Math.max(b.width,b.height)*pad;svg.setAttribute("viewBox",[b.x-p,b.y-p,b.width+2*p,b.height+2*p].map(v=>+v.toFixed(1)).join(" "));svg.setAttribute("preserveAspectRatio","xMidYMid meet");svg.dataset.fit=1}
@@ -1889,12 +1895,12 @@ app.addEventListener("click",e=>{if(st.game!=="arena")return;const b=e.target.cl
  if(e.target.closest("#arfin")&&!busy)return fichaWin(()=>{AR.w=0},"¡Qué bonito te ha quedado!")});
 
 // Centra y ajusta automáticamente cada portada del menú dentro de su recuadro
-function fitArt(a,force){if(!a.classList.contains("art2"))return;const W=a.offsetWidth+"x"+a.offsetHeight;if(!force&&a.dataset.fit===W)return;a.dataset.fit=W;let g=a.querySelector(":scope>.agrp");
+function fitArt(a,force){if(!a.classList.contains("art2"))return;if(!a.offsetWidth||!a.offsetHeight)return;const W=(a.offsetWidth/a.offsetHeight).toFixed(2);if(!force&&a.dataset.fit===W)return;a.dataset.fit=W;let g=a.querySelector(":scope>.agrp");
  if(!g){g=document.createElement("div");g.className="agrp";[...a.children].forEach(c=>g.appendChild(c));a.appendChild(g)}
  g.style.transform="";const A=a.getBoundingClientRect();if(!A.width)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
  g.querySelectorAll(":scope>*").forEach(c=>{if(c.classList.contains("abd"))return;const r=c.getBoundingClientRect();if(r.width<2||r.height<2)return;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});
  if(x1<=x0){g.classList.add("on");return}const uw=x1-x0,uh=y1-y0,s=Math.min(1.15,A.width*.88/uw,A.height*.86/uh),cx=(x0+x1)/2-A.left,cy=(y0+y1)/2-A.top;
- g.style.transformOrigin=cx+"px "+cy+"px";g.style.transform="translate("+(A.width/2-cx)+"px,"+(A.height/2-cy)+"px) scale("+s+")";if([...g.querySelectorAll("img")].every(i=>i.complete))g.classList.add("on")}
+ const P=(v,t)=>(v/t*100).toFixed(2)+"%";g.style.transformOrigin=P(cx,A.width)+" "+P(cy,A.height);g.style.transform="translate("+P(A.width/2-cx,A.width)+","+P(A.height/2-cy,A.height)+") scale("+s.toFixed(3)+")";if([...g.querySelectorAll("img")].every(i=>i.complete))g.classList.add("on")}
 function fitArts(){document.querySelectorAll(".art.art2").forEach(fitArt)}
 document.addEventListener("load",e=>{const a=e.target.closest&&e.target.closest(".art2");if(a)fitArt(a,true)},true);
 addEventListener("resize",()=>requestAnimationFrame(fitArts));
